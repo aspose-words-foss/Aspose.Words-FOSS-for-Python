@@ -1,0 +1,5 @@
+Xml: str = "http://www.w3.org/XML/1998/namespace"
+Xhtml: str = "http://www.w3.org/1999/xhtml"
+MathML: str = "http://www.w3.org/1998/Math/MathML"
+Svg: str = "http://www.w3.org/2000/svg"
+XLink: str = "http://www.w3.org/1999/xlink"

@@ -1,0 +1,30 @@
+from __future__ import annotations
+
+from typing import overload
+
+from aspose.words_foss.rw.html.css.elements.htmlelementdef import HtmlElementDef
+from typing import TYPE_CHECKING
+from aspose.foundation._lazy_import import lazy as _lazy_import
+if TYPE_CHECKING:
+    from aspose.words_foss.rw.html.css.rules.cssdeclarationcollectionbuilder import CssDeclarationCollectionBuilder
+    from aspose.words_foss.rw.html.css.rules.cssspecifieddeclaration import CssSpecifiedDeclaration
+    from aspose.words_foss.rw.html.css.rules.values.cssvalue import CssValue
+    from aspose.words_foss.rw.html.ihtmlelementprovider import IHtmlElementProvider
+else:
+    CssSpecifiedDeclaration = _lazy_import(globals(), 'CssSpecifiedDeclaration', 'aspose.words_foss.rw.html.css.rules.cssspecifieddeclaration', 'CssSpecifiedDeclaration')
+    CssValue = _lazy_import(globals(), 'CssValue', 'aspose.words_foss.rw.html.css.rules.values.cssvalue', 'CssValue')
+
+
+class HtmlStrongElementDef(HtmlElementDef):
+    @overload
+    def apply_styles(self, element: IHtmlElementProvider, cssDeclarations: CssDeclarationCollectionBuilder, /) -> None: ...
+
+    @overload
+    def apply_styles(self, element: IElementProvider, cssDeclarations: CssDeclarationCollectionBuilder, /) -> None: ...
+
+    def apply_styles(self, element: IHtmlElementProvider | IElementProvider, cssDeclarations: CssDeclarationCollectionBuilder, /) -> None:
+        # User agent (default) style.
+
+        # WORDSNET-27579 This declaration may or may not be overridable depending on the element's position
+        # in the HTML tree. It may be removed at a later stage where the element's position is known.
+        cssDeclarations.add_or_replace(CssSpecifiedDeclaration("font-weight", CssValue.bold()))

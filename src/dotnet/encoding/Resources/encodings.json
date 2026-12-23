@@ -1,0 +1,4166 @@
+{
+  "aliases": {
+    "0": 65001
+  },
+  "disabled": [
+    65000
+  ],
+  "names": {
+    "437": 437,
+    "ansi_x3.4-1968": 20127,
+    "ansi_x3.4-1986": 20127,
+    "arabic": 28596,
+    "ascii": 20127,
+    "asmo-708": 708,
+    "big5": 950,
+    "big5-hkscs": 950,
+    "ccsid00858": 858,
+    "ccsid00924": 20924,
+    "ccsid01140": 1140,
+    "ccsid01141": 1141,
+    "ccsid01142": 1142,
+    "ccsid01143": 1143,
+    "ccsid01144": 1144,
+    "ccsid01145": 1145,
+    "ccsid01146": 1146,
+    "ccsid01147": 1147,
+    "ccsid01148": 1148,
+    "ccsid01149": 1149,
+    "chinese": 936,
+    "cn-big5": 950,
+    "cn-gb": 936,
+    "cp00858": 858,
+    "cp00924": 20924,
+    "cp01140": 1140,
+    "cp01141": 1141,
+    "cp01142": 1142,
+    "cp01143": 1143,
+    "cp01144": 1144,
+    "cp01145": 1145,
+    "cp01146": 1146,
+    "cp01147": 1147,
+    "cp01148": 1148,
+    "cp01149": 1149,
+    "cp037": 37,
+    "cp1025": 21025,
+    "cp1026": 1026,
+    "cp1252": 1252,
+    "cp1256": 1256,
+    "cp273": 20273,
+    "cp278": 20278,
+    "cp280": 20280,
+    "cp284": 20284,
+    "cp285": 20285,
+    "cp290": 20290,
+    "cp297": 20297,
+    "cp367": 20127,
+    "cp420": 20420,
+    "cp423": 20423,
+    "cp424": 20424,
+    "cp437": 437,
+    "cp500": 500,
+    "cp50227": 50227,
+    "cp819": 28591,
+    "cp850": 850,
+    "cp852": 852,
+    "cp855": 855,
+    "cp857": 857,
+    "cp858": 858,
+    "cp860": 860,
+    "cp861": 861,
+    "cp862": 862,
+    "cp863": 863,
+    "cp864": 864,
+    "cp865": 865,
+    "cp866": 866,
+    "cp869": 869,
+    "cp870": 870,
+    "cp871": 20871,
+    "cp875": 875,
+    "cp880": 20880,
+    "cp905": 20905,
+    "csascii": 20127,
+    "csbig5": 950,
+    "cseuckr": 51949,
+    "cseucpkdfmtjapanese": 51932,
+    "csgb2312": 936,
+    "csgb231280": 936,
+    "csibm037": 37,
+    "csibm1026": 1026,
+    "csibm273": 20273,
+    "csibm277": 20277,
+    "csibm278": 20278,
+    "csibm280": 20280,
+    "csibm284": 20284,
+    "csibm285": 20285,
+    "csibm290": 20290,
+    "csibm297": 20297,
+    "csibm420": 20420,
+    "csibm423": 20423,
+    "csibm424": 20424,
+    "csibm500": 500,
+    "csibm870": 870,
+    "csibm871": 20871,
+    "csibm880": 20880,
+    "csibm905": 20905,
+    "csibmthai": 20838,
+    "csiso2022jp": 50221,
+    "csiso2022kr": 50225,
+    "csiso58gb231280": 936,
+    "csisolatin1": 28591,
+    "csisolatin2": 28592,
+    "csisolatin3": 28593,
+    "csisolatin4": 28594,
+    "csisolatin5": 28599,
+    "csisolatin9": 28605,
+    "csisolatinarabic": 28596,
+    "csisolatincyrillic": 28595,
+    "csisolatingreek": 28597,
+    "csisolatinhebrew": 28598,
+    "cskoi8r": 20866,
+    "csksc56011987": 949,
+    "cspc8codepage437": 437,
+    "csshiftjis": 932,
+    "csunicode11utf7": 65000,
+    "cswindows31j": 932,
+    "cyrillic": 28595,
+    "din_66003": 20106,
+    "dos-720": 720,
+    "dos-862": 862,
+    "dos-874": 874,
+    "ebcdic-cp-ar1": 20420,
+    "ebcdic-cp-be": 500,
+    "ebcdic-cp-ca": 37,
+    "ebcdic-cp-ch": 500,
+    "ebcdic-cp-dk": 20277,
+    "ebcdic-cp-es": 20284,
+    "ebcdic-cp-fi": 20278,
+    "ebcdic-cp-fr": 20297,
+    "ebcdic-cp-gb": 20285,
+    "ebcdic-cp-gr": 20423,
+    "ebcdic-cp-he": 20424,
+    "ebcdic-cp-is": 20871,
+    "ebcdic-cp-it": 20280,
+    "ebcdic-cp-nl": 37,
+    "ebcdic-cp-no": 20277,
+    "ebcdic-cp-roece": 870,
+    "ebcdic-cp-se": 20278,
+    "ebcdic-cp-tr": 20905,
+    "ebcdic-cp-us": 37,
+    "ebcdic-cp-wt": 37,
+    "ebcdic-cp-yu": 870,
+    "ebcdic-cyrillic": 20880,
+    "ebcdic-de-273\u002Beuro": 1141,
+    "ebcdic-dk-277\u002Beuro": 1142,
+    "ebcdic-es-284\u002Beuro": 1145,
+    "ebcdic-fi-278\u002Beuro": 1143,
+    "ebcdic-fr-297\u002Beuro": 1147,
+    "ebcdic-gb-285\u002Beuro": 1146,
+    "ebcdic-international-500\u002Beuro": 1148,
+    "ebcdic-is-871\u002Beuro": 1149,
+    "ebcdic-it-280\u002Beuro": 1144,
+    "ebcdic-jp-kana": 20290,
+    "ebcdic-latin9--euro": 20924,
+    "ebcdic-no-277\u002Beuro": 1142,
+    "ebcdic-se-278\u002Beuro": 1143,
+    "ebcdic-us-37\u002Beuro": 1140,
+    "ecma-114": 28596,
+    "ecma-118": 28597,
+    "elot_928": 28597,
+    "euc-cn": 51936,
+    "euc-jp": 51932,
+    "euc-kr": 51949,
+    "extended_unix_code_packed_format_for_japanese": 51932,
+    "gb18030": 54936,
+    "gb2312": 936,
+    "gb2312-80": 936,
+    "gb231280": 936,
+    "gb_2312-80": 936,
+    "gbk": 936,
+    "german": 20106,
+    "greek": 28597,
+    "greek8": 28597,
+    "hebrew": 28598,
+    "hz-gb-2312": 52936,
+    "ibm-thai": 20838,
+    "ibm00858": 858,
+    "ibm00924": 20924,
+    "ibm01047": 1047,
+    "ibm01140": 1140,
+    "ibm01141": 1141,
+    "ibm01142": 1142,
+    "ibm01143": 1143,
+    "ibm01144": 1144,
+    "ibm01145": 1145,
+    "ibm01146": 1146,
+    "ibm01147": 1147,
+    "ibm01148": 1148,
+    "ibm01149": 1149,
+    "ibm037": 37,
+    "ibm1026": 1026,
+    "ibm273": 20273,
+    "ibm277": 20277,
+    "ibm278": 20278,
+    "ibm280": 20280,
+    "ibm284": 20284,
+    "ibm285": 20285,
+    "ibm290": 20290,
+    "ibm297": 20297,
+    "ibm367": 20127,
+    "ibm420": 20420,
+    "ibm423": 20423,
+    "ibm424": 20424,
+    "ibm437": 437,
+    "ibm500": 500,
+    "ibm737": 737,
+    "ibm775": 775,
+    "ibm819": 28591,
+    "ibm850": 850,
+    "ibm852": 852,
+    "ibm855": 855,
+    "ibm857": 857,
+    "ibm860": 860,
+    "ibm861": 861,
+    "ibm862": 862,
+    "ibm863": 863,
+    "ibm864": 864,
+    "ibm865": 865,
+    "ibm866": 866,
+    "ibm869": 869,
+    "ibm870": 870,
+    "ibm871": 20871,
+    "ibm880": 20880,
+    "ibm905": 20905,
+    "irv": 20105,
+    "iso-10646-ucs-2": 1200,
+    "iso-2022-jp": 50220,
+    "iso-2022-jpeuc": 51932,
+    "iso-2022-kr": 50225,
+    "iso-2022-kr-7": 50225,
+    "iso-2022-kr-7bit": 50225,
+    "iso-2022-kr-8": 51949,
+    "iso-2022-kr-8bit": 51949,
+    "iso-8859-1": 28591,
+    "iso-8859-11": 874,
+    "iso-8859-13": 28603,
+    "iso-8859-15": 28605,
+    "iso-8859-2": 28592,
+    "iso-8859-3": 28593,
+    "iso-8859-4": 28594,
+    "iso-8859-5": 28595,
+    "iso-8859-6": 28596,
+    "iso-8859-7": 28597,
+    "iso-8859-8": 28598,
+    "iso-8859-8 visual": 28598,
+    "iso-8859-8-i": 38598,
+    "iso-8859-9": 28599,
+    "iso-ir-100": 28591,
+    "iso-ir-101": 28592,
+    "iso-ir-109": 28593,
+    "iso-ir-110": 28594,
+    "iso-ir-126": 28597,
+    "iso-ir-127": 28596,
+    "iso-ir-138": 28598,
+    "iso-ir-144": 28595,
+    "iso-ir-148": 28599,
+    "iso-ir-149": 949,
+    "iso-ir-58": 936,
+    "iso-ir-6": 20127,
+    "iso646-us": 20127,
+    "iso8859-1": 28591,
+    "iso8859-2": 28592,
+    "iso_646.irv:1991": 20127,
+    "iso_8859-1": 28591,
+    "iso_8859-15": 28605,
+    "iso_8859-1:1987": 28591,
+    "iso_8859-2": 28592,
+    "iso_8859-2:1987": 28592,
+    "iso_8859-3": 28593,
+    "iso_8859-3:1988": 28593,
+    "iso_8859-4": 28594,
+    "iso_8859-4:1988": 28594,
+    "iso_8859-5": 28595,
+    "iso_8859-5:1988": 28595,
+    "iso_8859-6": 28596,
+    "iso_8859-6:1987": 28596,
+    "iso_8859-7": 28597,
+    "iso_8859-7:1987": 28597,
+    "iso_8859-8": 28598,
+    "iso_8859-8:1988": 28598,
+    "iso_8859-9": 28599,
+    "iso_8859-9:1989": 28599,
+    "johab": 1361,
+    "koi": 20866,
+    "koi8": 20866,
+    "koi8-r": 20866,
+    "koi8-ru": 21866,
+    "koi8-u": 21866,
+    "koi8r": 20866,
+    "korean": 949,
+    "ks-c-5601": 949,
+    "ks-c5601": 949,
+    "ks_c_5601": 949,
+    "ks_c_5601-1987": 949,
+    "ks_c_5601-1989": 949,
+    "ks_c_5601_1987": 949,
+    "ksc5601": 949,
+    "ksc_5601": 949,
+    "l1": 28591,
+    "l2": 28592,
+    "l3": 28593,
+    "l4": 28594,
+    "l5": 28599,
+    "l9": 28605,
+    "latin1": 28591,
+    "latin2": 28592,
+    "latin3": 28593,
+    "latin4": 28594,
+    "latin5": 28599,
+    "latin9": 28605,
+    "logical": 28598,
+    "macintosh": 10000,
+    "ms_kanji": 932,
+    "norwegian": 20108,
+    "ns_4551-1": 20108,
+    "pc-multilingual-850\u002Beuro": 858,
+    "sen_850200_b": 20107,
+    "shift-jis": 932,
+    "shift_jis": 932,
+    "sjis": 932,
+    "swedish": 20107,
+    "tis-620": 874,
+    "ucs-2": 1200,
+    "unicode": 1200,
+    "unicode-1-1-utf-7": 65000,
+    "unicode-1-1-utf-8": 65001,
+    "unicode-2-0-utf-7": 65000,
+    "unicode-2-0-utf-8": 65001,
+    "unicodefffe": 1201,
+    "us": 20127,
+    "us-ascii": 20127,
+    "utf-16": 1200,
+    "utf-16be": 1201,
+    "utf-16le": 1200,
+    "utf-32": 12000,
+    "utf-32be": 12001,
+    "utf-32le": 12000,
+    "utf-7": 65000,
+    "utf-8": 65001,
+    "visual": 28598,
+    "windows-1250": 1250,
+    "windows-1251": 1251,
+    "windows-1252": 1252,
+    "windows-1253": 1253,
+    "windows-1254": 1254,
+    "windows-1255": 1255,
+    "windows-1256": 1256,
+    "windows-1257": 1257,
+    "windows-1258": 1258,
+    "windows-874": 874,
+    "x-ansi": 1252,
+    "x-chinese-cns": 20000,
+    "x-chinese-eten": 20002,
+    "x-cp1250": 1250,
+    "x-cp1251": 1251,
+    "x-cp20001": 20001,
+    "x-cp20003": 20003,
+    "x-cp20004": 20004,
+    "x-cp20005": 20005,
+    "x-cp20261": 20261,
+    "x-cp20269": 20269,
+    "x-cp20936": 20936,
+    "x-cp20949": 20949,
+    "x-cp50227": 50227,
+    "x-ebcdic-koreanextended": 20833,
+    "x-euc": 51932,
+    "x-euc-cn": 51936,
+    "x-euc-jp": 51932,
+    "x-europa": 29001,
+    "x-ia5": 20105,
+    "x-ia5-german": 20106,
+    "x-ia5-norwegian": 20108,
+    "x-ia5-swedish": 20107,
+    "x-iscii-as": 57006,
+    "x-iscii-be": 57003,
+    "x-iscii-de": 57002,
+    "x-iscii-gu": 57010,
+    "x-iscii-ka": 57008,
+    "x-iscii-ma": 57009,
+    "x-iscii-or": 57007,
+    "x-iscii-pa": 57011,
+    "x-iscii-ta": 57004,
+    "x-iscii-te": 57005,
+    "x-mac-arabic": 10004,
+    "x-mac-ce": 10029,
+    "x-mac-chinesesimp": 10008,
+    "x-mac-chinesetrad": 10002,
+    "x-mac-croatian": 10082,
+    "x-mac-cyrillic": 10007,
+    "x-mac-greek": 10006,
+    "x-mac-hebrew": 10005,
+    "x-mac-icelandic": 10079,
+    "x-mac-japanese": 10001,
+    "x-mac-korean": 10003,
+    "x-mac-romanian": 10010,
+    "x-mac-thai": 10021,
+    "x-mac-turkish": 10081,
+    "x-mac-ukrainian": 10017,
+    "x-ms-cp932": 932,
+    "x-sjis": 932,
+    "x-unicode-1-1-utf-7": 65000,
+    "x-unicode-1-1-utf-8": 65001,
+    "x-unicode-2-0-utf-7": 65000,
+    "x-unicode-2-0-utf-8": 65001,
+    "x-x-big5": 950
+  },
+  "pages": {
+    "10000": {
+      "bodyName": "macintosh",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10000,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Western European (Mac)",
+      "headerName": "macintosh",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "macintosh",
+      "windowsCodePage": 1252
+    },
+    "10001": {
+      "bodyName": "x-mac-japanese",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 10001,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Japanese (Mac)",
+      "headerName": "x-mac-japanese",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-mac-japanese",
+      "windowsCodePage": 932
+    },
+    "10002": {
+      "bodyName": "x-mac-chinesetrad",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 10002,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Traditional (Mac)",
+      "headerName": "x-mac-chinesetrad",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-mac-chinesetrad",
+      "windowsCodePage": 950
+    },
+    "10003": {
+      "bodyName": "x-mac-korean",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 10003,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Korean (Mac)",
+      "headerName": "x-mac-korean",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-mac-korean",
+      "windowsCodePage": 949
+    },
+    "10004": {
+      "bodyName": "x-mac-arabic",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10004,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Arabic (Mac)",
+      "headerName": "x-mac-arabic",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-arabic",
+      "windowsCodePage": 1256
+    },
+    "10005": {
+      "bodyName": "x-mac-hebrew",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10005,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Hebrew (Mac)",
+      "headerName": "x-mac-hebrew",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-hebrew",
+      "windowsCodePage": 1255
+    },
+    "10006": {
+      "bodyName": "x-mac-greek",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10006,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Greek (Mac)",
+      "headerName": "x-mac-greek",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-greek",
+      "windowsCodePage": 1253
+    },
+    "10007": {
+      "bodyName": "x-mac-cyrillic",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10007,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Cyrillic (Mac)",
+      "headerName": "x-mac-cyrillic",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-cyrillic",
+      "windowsCodePage": 1251
+    },
+    "10008": {
+      "bodyName": "x-mac-chinesesimp",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 10008,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Simplified (Mac)",
+      "headerName": "x-mac-chinesesimp",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-mac-chinesesimp",
+      "windowsCodePage": 936
+    },
+    "10010": {
+      "bodyName": "x-mac-romanian",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10010,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Romanian (Mac)",
+      "headerName": "x-mac-romanian",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-romanian",
+      "windowsCodePage": 1250
+    },
+    "10017": {
+      "bodyName": "x-mac-ukrainian",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10017,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Ukrainian (Mac)",
+      "headerName": "x-mac-ukrainian",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-ukrainian",
+      "windowsCodePage": 1251
+    },
+    "10021": {
+      "bodyName": "x-mac-thai",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10021,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Thai (Mac)",
+      "headerName": "x-mac-thai",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-thai",
+      "windowsCodePage": 874
+    },
+    "10029": {
+      "bodyName": "x-mac-ce",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10029,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Central European (Mac)",
+      "headerName": "x-mac-ce",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-ce",
+      "windowsCodePage": 1250
+    },
+    "10079": {
+      "bodyName": "x-mac-icelandic",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10079,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Icelandic (Mac)",
+      "headerName": "x-mac-icelandic",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-icelandic",
+      "windowsCodePage": 1252
+    },
+    "10081": {
+      "bodyName": "x-mac-turkish",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10081,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Turkish (Mac)",
+      "headerName": "x-mac-turkish",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-turkish",
+      "windowsCodePage": 1254
+    },
+    "10082": {
+      "bodyName": "x-mac-croatian",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 10082,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Croatian (Mac)",
+      "headerName": "x-mac-croatian",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-mac-croatian",
+      "windowsCodePage": 1250
+    },
+    "1026": {
+      "bodyName": "ibm1026",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1026,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Turkish Latin-5)",
+      "headerName": "ibm1026",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm1026",
+      "windowsCodePage": 1254
+    },
+    "1047": {
+      "bodyName": "ibm01047",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1047,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM Latin-1",
+      "headerName": "ibm01047",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01047",
+      "windowsCodePage": 1252
+    },
+    "1140": {
+      "bodyName": "ibm01140",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1140,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (US-Canada-Euro)",
+      "headerName": "ibm01140",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01140",
+      "windowsCodePage": 1252
+    },
+    "1141": {
+      "bodyName": "ibm01141",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1141,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Germany-Euro)",
+      "headerName": "ibm01141",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01141",
+      "windowsCodePage": 1252
+    },
+    "1142": {
+      "bodyName": "ibm01142",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1142,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Denmark-Norway-Euro)",
+      "headerName": "ibm01142",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01142",
+      "windowsCodePage": 1252
+    },
+    "1143": {
+      "bodyName": "ibm01143",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1143,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Finland-Sweden-Euro)",
+      "headerName": "ibm01143",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01143",
+      "windowsCodePage": 1252
+    },
+    "1144": {
+      "bodyName": "ibm01144",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1144,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Italy-Euro)",
+      "headerName": "ibm01144",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01144",
+      "windowsCodePage": 1252
+    },
+    "1145": {
+      "bodyName": "ibm01145",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1145,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Spain-Euro)",
+      "headerName": "ibm01145",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01145",
+      "windowsCodePage": 1252
+    },
+    "1146": {
+      "bodyName": "ibm01146",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1146,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (UK-Euro)",
+      "headerName": "ibm01146",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01146",
+      "windowsCodePage": 1252
+    },
+    "1147": {
+      "bodyName": "ibm01147",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1147,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (France-Euro)",
+      "headerName": "ibm01147",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01147",
+      "windowsCodePage": 1252
+    },
+    "1148": {
+      "bodyName": "ibm01148",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1148,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (International-Euro)",
+      "headerName": "ibm01148",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01148",
+      "windowsCodePage": 1252
+    },
+    "1149": {
+      "bodyName": "ibm01149",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1149,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Icelandic-Euro)",
+      "headerName": "ibm01149",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm01149",
+      "windowsCodePage": 1252
+    },
+    "1200": {
+      "bodyName": "utf-16",
+      "builtIn": true,
+      "class": "System.Text.UnicodeEncoding",
+      "codePage": 1200,
+      "decoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "Unicode",
+      "headerName": "utf-16",
+      "isBrowserDisplay": false,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "utf16",
+      "preamble": "fffe",
+      "webName": "utf-16",
+      "windowsCodePage": 1200
+    },
+    "12000": {
+      "bodyName": "utf-32",
+      "builtIn": true,
+      "class": "System.Text.UTF32Encoding",
+      "codePage": 12000,
+      "decoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "Unicode (UTF-32)",
+      "headerName": "utf-32",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "utf32",
+      "preamble": "fffe0000",
+      "webName": "utf-32",
+      "windowsCodePage": 1200
+    },
+    "12001": {
+      "bodyName": "utf-32BE",
+      "builtIn": true,
+      "class": "System.Text.UTF32Encoding",
+      "codePage": 12001,
+      "decoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "Unicode (UTF-32 Big-Endian)",
+      "headerName": "utf-32BE",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "utf32",
+      "preamble": "0000feff",
+      "webName": "utf-32BE",
+      "windowsCodePage": 1200
+    },
+    "1201": {
+      "bodyName": "utf-16BE",
+      "builtIn": true,
+      "class": "System.Text.UnicodeEncoding",
+      "codePage": 1201,
+      "decoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "Unicode (Big-Endian)",
+      "headerName": "utf-16BE",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "utf16",
+      "preamble": "feff",
+      "webName": "utf-16BE",
+      "windowsCodePage": 1200
+    },
+    "1250": {
+      "bodyName": "iso-8859-2",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1250,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Central European (Windows)",
+      "headerName": "windows-1250",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1250",
+      "windowsCodePage": 1250
+    },
+    "1251": {
+      "bodyName": "koi8-r",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1251,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Cyrillic (Windows)",
+      "headerName": "windows-1251",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1251",
+      "windowsCodePage": 1251
+    },
+    "1252": {
+      "bodyName": "iso-8859-1",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1252,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Western European (Windows)",
+      "headerName": "windows-1252",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1252",
+      "windowsCodePage": 1252
+    },
+    "1253": {
+      "bodyName": "iso-8859-7",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1253,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Greek (Windows)",
+      "headerName": "windows-1253",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1253",
+      "windowsCodePage": 1253
+    },
+    "1254": {
+      "bodyName": "iso-8859-9",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1254,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Turkish (Windows)",
+      "headerName": "windows-1254",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1254",
+      "windowsCodePage": 1254
+    },
+    "1255": {
+      "bodyName": "windows-1255",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1255,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Hebrew (Windows)",
+      "headerName": "windows-1255",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1255",
+      "windowsCodePage": 1255
+    },
+    "1256": {
+      "bodyName": "windows-1256",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1256,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Arabic (Windows)",
+      "headerName": "windows-1256",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1256",
+      "windowsCodePage": 1256
+    },
+    "1257": {
+      "bodyName": "windows-1257",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1257,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Baltic (Windows)",
+      "headerName": "windows-1257",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1257",
+      "windowsCodePage": 1257
+    },
+    "1258": {
+      "bodyName": "windows-1258",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 1258,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Vietnamese (Windows)",
+      "headerName": "windows-1258",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-1258",
+      "windowsCodePage": 1258
+    },
+    "1361": {
+      "bodyName": "johab",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 1361,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Korean (Johab)",
+      "headerName": "johab",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "johab",
+      "windowsCodePage": 949
+    },
+    "20000": {
+      "bodyName": "x-chinese-cns",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20000,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Traditional (CNS)",
+      "headerName": "x-chinese-cns",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-chinese-cns",
+      "windowsCodePage": 950
+    },
+    "20001": {
+      "bodyName": "x-cp20001",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20001,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "TCA Taiwan",
+      "headerName": "x-cp20001",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-cp20001",
+      "windowsCodePage": 950
+    },
+    "20002": {
+      "bodyName": "x-chinese-eten",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20002,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Traditional (Eten)",
+      "headerName": "x-chinese-eten",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-chinese-eten",
+      "windowsCodePage": 950
+    },
+    "20003": {
+      "bodyName": "x-cp20003",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20003,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM5550 Taiwan",
+      "headerName": "x-cp20003",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-cp20003",
+      "windowsCodePage": 950
+    },
+    "20004": {
+      "bodyName": "x-cp20004",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20004,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "TeleText Taiwan",
+      "headerName": "x-cp20004",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-cp20004",
+      "windowsCodePage": 950
+    },
+    "20005": {
+      "bodyName": "x-cp20005",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20005,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Wang Taiwan",
+      "headerName": "x-cp20005",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-cp20005",
+      "windowsCodePage": 950
+    },
+    "20105": {
+      "bodyName": "x-ia5",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20105,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Western European (IA5)",
+      "headerName": "x-ia5",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-ia5",
+      "windowsCodePage": 1252
+    },
+    "20106": {
+      "bodyName": "x-ia5-german",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20106,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "German (IA5)",
+      "headerName": "x-ia5-german",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-ia5-german",
+      "windowsCodePage": 1252
+    },
+    "20107": {
+      "bodyName": "x-ia5-swedish",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20107,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Swedish (IA5)",
+      "headerName": "x-ia5-swedish",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-ia5-swedish",
+      "windowsCodePage": 1252
+    },
+    "20108": {
+      "bodyName": "x-ia5-norwegian",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20108,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Norwegian (IA5)",
+      "headerName": "x-ia5-norwegian",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-ia5-norwegian",
+      "windowsCodePage": 1252
+    },
+    "20127": {
+      "bodyName": "us-ascii",
+      "builtIn": true,
+      "class": "System.Text.ASCIIEncoding\u002BASCIIEncodingSealed",
+      "codePage": 20127,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "US-ASCII",
+      "headerName": "us-ascii",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "ascii",
+      "preamble": "",
+      "webName": "us-ascii",
+      "windowsCodePage": 1252
+    },
+    "20261": {
+      "bodyName": "x-cp20261",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20261,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "T.61",
+      "headerName": "x-cp20261",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-cp20261",
+      "windowsCodePage": 1252
+    },
+    "20269": {
+      "bodyName": "x-cp20269",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20269,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "ISO-6937",
+      "headerName": "x-cp20269",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-cp20269",
+      "windowsCodePage": 1252
+    },
+    "20273": {
+      "bodyName": "ibm273",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20273,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Germany)",
+      "headerName": "ibm273",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm273",
+      "windowsCodePage": 1252
+    },
+    "20277": {
+      "bodyName": "ibm277",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20277,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Denmark-Norway)",
+      "headerName": "ibm277",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm277",
+      "windowsCodePage": 1252
+    },
+    "20278": {
+      "bodyName": "ibm278",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20278,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Finland-Sweden)",
+      "headerName": "ibm278",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm278",
+      "windowsCodePage": 1252
+    },
+    "20280": {
+      "bodyName": "ibm280",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20280,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Italy)",
+      "headerName": "ibm280",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm280",
+      "windowsCodePage": 1252
+    },
+    "20284": {
+      "bodyName": "ibm284",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20284,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Spain)",
+      "headerName": "ibm284",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm284",
+      "windowsCodePage": 1252
+    },
+    "20285": {
+      "bodyName": "ibm285",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20285,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (UK)",
+      "headerName": "ibm285",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm285",
+      "windowsCodePage": 1252
+    },
+    "20290": {
+      "bodyName": "ibm290",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20290,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Japanese katakana)",
+      "headerName": "ibm290",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm290",
+      "windowsCodePage": 932
+    },
+    "20297": {
+      "bodyName": "ibm297",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20297,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (France)",
+      "headerName": "ibm297",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm297",
+      "windowsCodePage": 1252
+    },
+    "20420": {
+      "bodyName": "ibm420",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20420,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Arabic)",
+      "headerName": "ibm420",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm420",
+      "windowsCodePage": 1256
+    },
+    "20423": {
+      "bodyName": "ibm423",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20423,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Greek)",
+      "headerName": "ibm423",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm423",
+      "windowsCodePage": 1253
+    },
+    "20424": {
+      "bodyName": "ibm424",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20424,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Hebrew)",
+      "headerName": "ibm424",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm424",
+      "windowsCodePage": 1255
+    },
+    "20833": {
+      "bodyName": "x-ebcdic-koreanextended",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20833,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Korean Extended)",
+      "headerName": "x-ebcdic-koreanextended",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-ebcdic-koreanextended",
+      "windowsCodePage": 949
+    },
+    "20838": {
+      "bodyName": "ibm-thai",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20838,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Thai)",
+      "headerName": "ibm-thai",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm-thai",
+      "windowsCodePage": 874
+    },
+    "20866": {
+      "bodyName": "koi8-r",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20866,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Cyrillic (KOI8-R)",
+      "headerName": "koi8-r",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "koi8-r",
+      "windowsCodePage": 1251
+    },
+    "20871": {
+      "bodyName": "ibm871",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20871,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Icelandic)",
+      "headerName": "ibm871",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm871",
+      "windowsCodePage": 1252
+    },
+    "20880": {
+      "bodyName": "ibm880",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20880,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Cyrillic Russian)",
+      "headerName": "ibm880",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm880",
+      "windowsCodePage": 1251
+    },
+    "20905": {
+      "bodyName": "ibm905",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20905,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Turkish)",
+      "headerName": "ibm905",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm905",
+      "windowsCodePage": 1254
+    },
+    "20924": {
+      "bodyName": "ibm00924",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 20924,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM Latin-1",
+      "headerName": "ibm00924",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm00924",
+      "windowsCodePage": 1252
+    },
+    "20932": {
+      "bodyName": "euc-jp",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20932,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Japanese (JIS 0208-1990 and 0212-1990)",
+      "headerName": "euc-jp",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "euc-jp",
+      "windowsCodePage": 932
+    },
+    "20936": {
+      "bodyName": "x-cp20936",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20936,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Simplified (GB2312-80)",
+      "headerName": "x-cp20936",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-cp20936",
+      "windowsCodePage": 936
+    },
+    "20949": {
+      "bodyName": "x-cp20949",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 20949,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Korean Wansung",
+      "headerName": "x-cp20949",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-cp20949",
+      "windowsCodePage": 949
+    },
+    "21025": {
+      "bodyName": "cp1025",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 21025,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Cyrillic Serbian-Bulgarian)",
+      "headerName": "cp1025",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "cp1025",
+      "windowsCodePage": 1251
+    },
+    "21866": {
+      "bodyName": "koi8-u",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 21866,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Cyrillic (KOI8-U)",
+      "headerName": "koi8-u",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "koi8-u",
+      "windowsCodePage": 1251
+    },
+    "28591": {
+      "bodyName": "iso-8859-1",
+      "builtIn": true,
+      "class": "System.Text.Latin1Encoding\u002BLatin1EncodingSealed",
+      "codePage": 28591,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderLatin1BestFitFallback"
+      },
+      "encodingName": "Western European (ISO)",
+      "headerName": "iso-8859-1",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "latin1",
+      "preamble": "",
+      "webName": "iso-8859-1",
+      "windowsCodePage": 1252
+    },
+    "28592": {
+      "bodyName": "iso-8859-2",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28592,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Central European (ISO)",
+      "headerName": "iso-8859-2",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-2",
+      "windowsCodePage": 1250
+    },
+    "28593": {
+      "bodyName": "iso-8859-3",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28593,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Latin 3 (ISO)",
+      "headerName": "iso-8859-3",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-3",
+      "windowsCodePage": 1254
+    },
+    "28594": {
+      "bodyName": "iso-8859-4",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28594,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Baltic (ISO)",
+      "headerName": "iso-8859-4",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-4",
+      "windowsCodePage": 1257
+    },
+    "28595": {
+      "bodyName": "iso-8859-5",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28595,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Cyrillic (ISO)",
+      "headerName": "iso-8859-5",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-5",
+      "windowsCodePage": 1251
+    },
+    "28596": {
+      "bodyName": "iso-8859-6",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28596,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Arabic (ISO)",
+      "headerName": "iso-8859-6",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-6",
+      "windowsCodePage": 1256
+    },
+    "28597": {
+      "bodyName": "iso-8859-7",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28597,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Greek (ISO)",
+      "headerName": "iso-8859-7",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-7",
+      "windowsCodePage": 1253
+    },
+    "28598": {
+      "bodyName": "iso-8859-8",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28598,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Hebrew (ISO-Visual)",
+      "headerName": "iso-8859-8",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-8",
+      "windowsCodePage": 1255
+    },
+    "28599": {
+      "bodyName": "iso-8859-9",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28599,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Turkish (ISO)",
+      "headerName": "iso-8859-9",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-9",
+      "windowsCodePage": 1254
+    },
+    "28603": {
+      "bodyName": "iso-8859-13",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28603,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Estonian (ISO)",
+      "headerName": "iso-8859-13",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-13",
+      "windowsCodePage": 1257
+    },
+    "28605": {
+      "bodyName": "iso-8859-15",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 28605,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Latin 9 (ISO)",
+      "headerName": "iso-8859-15",
+      "isBrowserDisplay": false,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-15",
+      "windowsCodePage": 1252
+    },
+    "29001": {
+      "bodyName": "x-europa",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 29001,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Europa",
+      "headerName": "x-europa",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "x-europa",
+      "windowsCodePage": 1252
+    },
+    "37": {
+      "bodyName": "ibm037",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 37,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (US-Canada)",
+      "headerName": "ibm037",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm037",
+      "windowsCodePage": 1252
+    },
+    "38598": {
+      "bodyName": "iso-8859-8-i",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 38598,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Hebrew (ISO-Logical)",
+      "headerName": "iso-8859-8-i",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "iso-8859-8-i",
+      "windowsCodePage": 1255
+    },
+    "437": {
+      "bodyName": "ibm437",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 437,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "OEM United States",
+      "headerName": "ibm437",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm437",
+      "windowsCodePage": 1252
+    },
+    "500": {
+      "bodyName": "ibm500",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 500,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (International)",
+      "headerName": "ibm500",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm500",
+      "windowsCodePage": 1252
+    },
+    "50220": {
+      "bodyName": "iso-2022-jp",
+      "builtIn": false,
+      "class": "System.Text.ISO2022Encoding",
+      "codePage": 50220,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Japanese (JIS)",
+      "headerName": "iso-2022-jp",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "iso2022",
+      "preamble": "",
+      "webName": "iso-2022-jp",
+      "windowsCodePage": 932
+    },
+    "50221": {
+      "bodyName": "iso-2022-jp",
+      "builtIn": false,
+      "class": "System.Text.ISO2022Encoding",
+      "codePage": 50221,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Japanese (JIS-Allow 1 byte Kana)",
+      "headerName": "iso-2022-jp",
+      "isBrowserDisplay": false,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "iso2022",
+      "preamble": "",
+      "webName": "csiso2022jp",
+      "windowsCodePage": 932
+    },
+    "50222": {
+      "bodyName": "iso-2022-jp",
+      "builtIn": false,
+      "class": "System.Text.ISO2022Encoding",
+      "codePage": 50222,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Japanese (JIS-Allow 1 byte Kana - SO/SI)",
+      "headerName": "iso-2022-jp",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iso2022",
+      "preamble": "",
+      "webName": "iso-2022-jp",
+      "windowsCodePage": 932
+    },
+    "50225": {
+      "bodyName": "iso-2022-kr",
+      "builtIn": false,
+      "class": "System.Text.ISO2022Encoding",
+      "codePage": 50225,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Korean (ISO)",
+      "headerName": "euc-kr",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iso2022",
+      "preamble": "",
+      "webName": "iso-2022-kr",
+      "windowsCodePage": 949
+    },
+    "50227": {
+      "bodyName": "x-cp50227",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 50227,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Simplified (ISO-2022)",
+      "headerName": "x-cp50227",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "x-cp50227",
+      "windowsCodePage": 936
+    },
+    "51932": {
+      "bodyName": "euc-jp",
+      "builtIn": false,
+      "class": "System.Text.EUCJPEncoding",
+      "codePage": 51932,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Japanese (EUC)",
+      "headerName": "euc-jp",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "eucjp",
+      "preamble": "",
+      "webName": "euc-jp",
+      "windowsCodePage": 932
+    },
+    "51936": {
+      "bodyName": "euc-cn",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 51936,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Simplified (EUC)",
+      "headerName": "euc-cn",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "euc-cn",
+      "windowsCodePage": 936
+    },
+    "51949": {
+      "bodyName": "euc-kr",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 51949,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Korean (EUC)",
+      "headerName": "euc-kr",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "euc-kr",
+      "windowsCodePage": 949
+    },
+    "52936": {
+      "bodyName": "hz-gb-2312",
+      "builtIn": false,
+      "class": "System.Text.ISO2022Encoding",
+      "codePage": 52936,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Simplified (HZ)",
+      "headerName": "hz-gb-2312",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "iso2022",
+      "preamble": "",
+      "webName": "hz-gb-2312",
+      "windowsCodePage": 936
+    },
+    "54936": {
+      "bodyName": "gb18030",
+      "builtIn": false,
+      "class": "System.Text.GB18030Encoding",
+      "codePage": 54936,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "Chinese Simplified (GB18030)",
+      "headerName": "gb18030",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "gb18030",
+      "preamble": "",
+      "webName": "gb18030",
+      "windowsCodePage": 936
+    },
+    "57002": {
+      "bodyName": "x-iscii-de",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57002,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Devanagari",
+      "headerName": "x-iscii-de",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-de",
+      "windowsCodePage": 57002
+    },
+    "57003": {
+      "bodyName": "x-iscii-be",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57003,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Bengali",
+      "headerName": "x-iscii-be",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-be",
+      "windowsCodePage": 57003
+    },
+    "57004": {
+      "bodyName": "x-iscii-ta",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57004,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Tamil",
+      "headerName": "x-iscii-ta",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-ta",
+      "windowsCodePage": 57004
+    },
+    "57005": {
+      "bodyName": "x-iscii-te",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57005,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Telugu",
+      "headerName": "x-iscii-te",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-te",
+      "windowsCodePage": 57005
+    },
+    "57006": {
+      "bodyName": "x-iscii-as",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57006,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Assamese",
+      "headerName": "x-iscii-as",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-as",
+      "windowsCodePage": 57006
+    },
+    "57007": {
+      "bodyName": "x-iscii-or",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57007,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Oriya",
+      "headerName": "x-iscii-or",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-or",
+      "windowsCodePage": 57007
+    },
+    "57008": {
+      "bodyName": "x-iscii-ka",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57008,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Kannada",
+      "headerName": "x-iscii-ka",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-ka",
+      "windowsCodePage": 57008
+    },
+    "57009": {
+      "bodyName": "x-iscii-ma",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57009,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Malayalam",
+      "headerName": "x-iscii-ma",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-ma",
+      "windowsCodePage": 57009
+    },
+    "57010": {
+      "bodyName": "x-iscii-gu",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57010,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Gujarati",
+      "headerName": "x-iscii-gu",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-gu",
+      "windowsCodePage": 57010
+    },
+    "57011": {
+      "bodyName": "x-iscii-pa",
+      "builtIn": false,
+      "class": "System.Text.ISCIIEncoding",
+      "codePage": 57011,
+      "decoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          63
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "ISCII Punjabi",
+      "headerName": "x-iscii-pa",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": false,
+      "kind": "iscii",
+      "preamble": "",
+      "webName": "x-iscii-pa",
+      "windowsCodePage": 57011
+    },
+    "65000": {
+      "bodyName": "utf-7",
+      "builtIn": true,
+      "class": "System.Text.UTF7Encoding",
+      "codePage": 65000,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.UTF7Encoding\u002BDecoderUTF7Fallback"
+      },
+      "encoderFallback": {
+        "defaultString": [],
+        "maxCharCount": 0,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "Unicode (UTF-7)",
+      "headerName": "utf-7",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "utf7",
+      "preamble": "",
+      "webName": "utf-7",
+      "windowsCodePage": 1200
+    },
+    "65001": {
+      "bodyName": "utf-8",
+      "builtIn": true,
+      "class": "System.Text.UTF8Encoding\u002BUTF8EncodingSealed",
+      "codePage": 65001,
+      "decoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.DecoderReplacementFallback"
+      },
+      "encoderFallback": {
+        "defaultString": [
+          65533
+        ],
+        "maxCharCount": 1,
+        "type": "System.Text.EncoderReplacementFallback"
+      },
+      "encodingName": "Unicode (UTF-8)",
+      "headerName": "utf-8",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "utf8",
+      "preamble": "efbbbf",
+      "webName": "utf-8",
+      "windowsCodePage": 1200
+    },
+    "708": {
+      "bodyName": "asmo-708",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 708,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Arabic (ASMO 708)",
+      "headerName": "asmo-708",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "asmo-708",
+      "windowsCodePage": 1256
+    },
+    "720": {
+      "bodyName": "dos-720",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 720,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Arabic (DOS)",
+      "headerName": "dos-720",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "dos-720",
+      "windowsCodePage": 1256
+    },
+    "737": {
+      "bodyName": "ibm737",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 737,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Greek (DOS)",
+      "headerName": "ibm737",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm737",
+      "windowsCodePage": 1253
+    },
+    "775": {
+      "bodyName": "ibm775",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 775,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Baltic (DOS)",
+      "headerName": "ibm775",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm775",
+      "windowsCodePage": 1257
+    },
+    "850": {
+      "bodyName": "ibm850",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 850,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Western European (DOS)",
+      "headerName": "ibm850",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm850",
+      "windowsCodePage": 1252
+    },
+    "852": {
+      "bodyName": "ibm852",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 852,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Central European (DOS)",
+      "headerName": "ibm852",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm852",
+      "windowsCodePage": 1250
+    },
+    "855": {
+      "bodyName": "ibm855",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 855,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "OEM Cyrillic",
+      "headerName": "ibm855",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm855",
+      "windowsCodePage": 1252
+    },
+    "857": {
+      "bodyName": "ibm857",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 857,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Turkish (DOS)",
+      "headerName": "ibm857",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm857",
+      "windowsCodePage": 1254
+    },
+    "858": {
+      "bodyName": "ibm00858",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 858,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "OEM Multilingual Latin I",
+      "headerName": "ibm00858",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm00858",
+      "windowsCodePage": 1252
+    },
+    "860": {
+      "bodyName": "ibm860",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 860,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Portuguese (DOS)",
+      "headerName": "ibm860",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm860",
+      "windowsCodePage": 1252
+    },
+    "861": {
+      "bodyName": "ibm861",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 861,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Icelandic (DOS)",
+      "headerName": "ibm861",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm861",
+      "windowsCodePage": 1252
+    },
+    "862": {
+      "bodyName": "dos-862",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 862,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Hebrew (DOS)",
+      "headerName": "dos-862",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "dos-862",
+      "windowsCodePage": 1255
+    },
+    "863": {
+      "bodyName": "ibm863",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 863,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "French Canadian (DOS)",
+      "headerName": "ibm863",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm863",
+      "windowsCodePage": 1252
+    },
+    "864": {
+      "bodyName": "ibm864",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 864,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Arabic (864)",
+      "headerName": "ibm864",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm864",
+      "windowsCodePage": 1256
+    },
+    "865": {
+      "bodyName": "ibm865",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 865,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Nordic (DOS)",
+      "headerName": "ibm865",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm865",
+      "windowsCodePage": 1252
+    },
+    "866": {
+      "bodyName": "cp866",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 866,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Cyrillic (DOS)",
+      "headerName": "cp866",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "cp866",
+      "windowsCodePage": 1251
+    },
+    "869": {
+      "bodyName": "ibm869",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 869,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Greek, Modern (DOS)",
+      "headerName": "ibm869",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm869",
+      "windowsCodePage": 1253
+    },
+    "870": {
+      "bodyName": "ibm870",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 870,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Multilingual Latin-2)",
+      "headerName": "ibm870",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "ibm870",
+      "windowsCodePage": 1250
+    },
+    "874": {
+      "bodyName": "windows-874",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 874,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Thai (Windows)",
+      "headerName": "windows-874",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "windows-874",
+      "windowsCodePage": 874
+    },
+    "875": {
+      "bodyName": "cp875",
+      "builtIn": false,
+      "class": "System.Text.SBCSCodePageEncoding",
+      "codePage": 875,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "IBM EBCDIC (Greek Modern)",
+      "headerName": "cp875",
+      "isBrowserDisplay": false,
+      "isBrowserSave": false,
+      "isMailNewsDisplay": false,
+      "isMailNewsSave": false,
+      "isSingleByte": true,
+      "kind": "sbcs",
+      "preamble": "",
+      "webName": "cp875",
+      "windowsCodePage": 1253
+    },
+    "932": {
+      "bodyName": "iso-2022-jp",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 932,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Japanese (Shift-JIS)",
+      "headerName": "iso-2022-jp",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "shift_jis",
+      "windowsCodePage": 932
+    },
+    "936": {
+      "bodyName": "gb2312",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 936,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Simplified (GB2312)",
+      "headerName": "gb2312",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "gb2312",
+      "windowsCodePage": 936
+    },
+    "949": {
+      "bodyName": "ks_c_5601-1987",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 949,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Korean",
+      "headerName": "ks_c_5601-1987",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "ks_c_5601-1987",
+      "windowsCodePage": 949
+    },
+    "950": {
+      "bodyName": "big5",
+      "builtIn": false,
+      "class": "System.Text.DBCSCodePageEncoding",
+      "codePage": 950,
+      "decoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalDecoderBestFitFallback"
+      },
+      "encoderFallback": {
+        "maxCharCount": 1,
+        "type": "System.Text.InternalEncoderBestFitFallback"
+      },
+      "encodingName": "Chinese Traditional (Big5)",
+      "headerName": "big5",
+      "isBrowserDisplay": true,
+      "isBrowserSave": true,
+      "isMailNewsDisplay": true,
+      "isMailNewsSave": true,
+      "isSingleByte": false,
+      "kind": "dbcs",
+      "preamble": "",
+      "webName": "big5",
+      "windowsCodePage": 950
+    }
+  },
+  "runtime": ".NET 10.0.12",
+  "tables": {
+    "10000": "cp10000.bin",
+    "10001": "cp10001.bin",
+    "10002": "cp10002.bin",
+    "10003": "cp10003.bin",
+    "10004": "cp10004.bin",
+    "10005": "cp10005.bin",
+    "10006": "cp10006.bin",
+    "10007": "cp10007.bin",
+    "10008": "cp10008.bin",
+    "10010": "cp10010.bin",
+    "10017": "cp10017.bin",
+    "10021": "cp10021.bin",
+    "10029": "cp10029.bin",
+    "10079": "cp10079.bin",
+    "10081": "cp10081.bin",
+    "10082": "cp10082.bin",
+    "1026": "cp1026.bin",
+    "1047": "cp1047.bin",
+    "1140": "cp1140.bin",
+    "1141": "cp1141.bin",
+    "1142": "cp1142.bin",
+    "1143": "cp1143.bin",
+    "1144": "cp1144.bin",
+    "1145": "cp1145.bin",
+    "1146": "cp1146.bin",
+    "1147": "cp1147.bin",
+    "1148": "cp1148.bin",
+    "1149": "cp1149.bin",
+    "1250": "cp1250.bin",
+    "1251": "cp1251.bin",
+    "1252": "cp1252.bin",
+    "1253": "cp1253.bin",
+    "1254": "cp1254.bin",
+    "1255": "cp1255.bin",
+    "1256": "cp1256.bin",
+    "1257": "cp1257.bin",
+    "1258": "cp1258.bin",
+    "1361": "cp1361.bin",
+    "20000": "cp20000.bin",
+    "20001": "cp20001.bin",
+    "20002": "cp20002.bin",
+    "20003": "cp20003.bin",
+    "20004": "cp20004.bin",
+    "20005": "cp20005.bin",
+    "20105": "cp20105.bin",
+    "20106": "cp20106.bin",
+    "20107": "cp20107.bin",
+    "20108": "cp20108.bin",
+    "20261": "cp20261.bin",
+    "20269": "cp20269.bin",
+    "20273": "cp20273.bin",
+    "20277": "cp20277.bin",
+    "20278": "cp20278.bin",
+    "20280": "cp20280.bin",
+    "20284": "cp20284.bin",
+    "20285": "cp20285.bin",
+    "20290": "cp20290.bin",
+    "20297": "cp20297.bin",
+    "20420": "cp20420.bin",
+    "20423": "cp20423.bin",
+    "20424": "cp20424.bin",
+    "20833": "cp20833.bin",
+    "20838": "cp20838.bin",
+    "20866": "cp20866.bin",
+    "20871": "cp20871.bin",
+    "20880": "cp20880.bin",
+    "20905": "cp20905.bin",
+    "20924": "cp20924.bin",
+    "20932": "cp20932.bin",
+    "20936": "cp20936.bin",
+    "20949": "cp20949.bin",
+    "21025": "cp21025.bin",
+    "21866": "cp21866.bin",
+    "28591": "cp28591.bin",
+    "28592": "cp28592.bin",
+    "28593": "cp28593.bin",
+    "28594": "cp28594.bin",
+    "28595": "cp28595.bin",
+    "28596": "cp28596.bin",
+    "28597": "cp28597.bin",
+    "28598": "cp28598.bin",
+    "28599": "cp28599.bin",
+    "28603": "cp28603.bin",
+    "28605": "cp28605.bin",
+    "29001": "cp29001.bin",
+    "37": "cp37.bin",
+    "38598": "cp38598.bin",
+    "437": "cp437.bin",
+    "500": "cp500.bin",
+    "50220": "cp50220.bin",
+    "50221": "cp50221.bin",
+    "50222": "cp50222.bin",
+    "50225": "cp50225.bin",
+    "50227": "cp50227.bin",
+    "51932": "cp51932.bin",
+    "51936": "cp51936.bin",
+    "51949": "cp51949.bin",
+    "52936": "cp52936.bin",
+    "54936": "cp54936.bin",
+    "57002": "cp57002.bin",
+    "57003": "cp57003.bin",
+    "57004": "cp57004.bin",
+    "57005": "cp57005.bin",
+    "57006": "cp57006.bin",
+    "57007": "cp57007.bin",
+    "57008": "cp57008.bin",
+    "57009": "cp57009.bin",
+    "57010": "cp57010.bin",
+    "57011": "cp57011.bin",
+    "708": "cp708.bin",
+    "720": "cp720.bin",
+    "737": "cp737.bin",
+    "775": "cp775.bin",
+    "850": "cp850.bin",
+    "852": "cp852.bin",
+    "855": "cp855.bin",
+    "857": "cp857.bin",
+    "858": "cp858.bin",
+    "860": "cp860.bin",
+    "861": "cp861.bin",
+    "862": "cp862.bin",
+    "863": "cp863.bin",
+    "864": "cp864.bin",
+    "865": "cp865.bin",
+    "866": "cp866.bin",
+    "869": "cp869.bin",
+    "870": "cp870.bin",
+    "874": "cp874.bin",
+    "875": "cp875.bin",
+    "932": "cp932.bin",
+    "936": "cp936.bin",
+    "949": "cp949.bin",
+    "950": "cp950.bin"
+  },
+  "unsupported": [
+    1,
+    2,
+    3,
+    42
+  ]
+}

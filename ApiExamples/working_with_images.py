@@ -9,14 +9,8 @@ Run:
     python -m pytest ApiExamples/ -v --rootdir=ApiExamples -c ApiExamples/pytest.ini
 """
 
-import sys
-from pathlib import Path
-
-_HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(_HERE))
-sys.path.append(str(_HERE.parent))  # append: must not shadow an installed wheel
-
-from docs_examples_base import DocsExamplesBase, ARTIFACTS_DIR  # noqa: E402
+import aspose.words_foss as aw
+from docs_examples_base import ARTIFACTS_DIR, MY_DIR, DocsExamplesBase, output_text
 
 # Image-containing test files
 IMAGE_FILES = [
@@ -31,22 +25,41 @@ IMAGE_FILES = [
     "no_images.docx",
 ]
 
+OUTPUT_FORMATS = {
+    "md": aw.SaveFormat.MARKDOWN,
+    "pdf": aw.SaveFormat.PDF,
+    "txt": aw.SaveFormat.TEXT,
+}
+
+
+def text_lines(text):
+    """The non-blank lines of a text."""
+    return [line for line in text.splitlines() if line.strip()]
+
 
 class WorkingWithImages(DocsExamplesBase):
     """Convert image-containing documents to all output formats."""
 
     def test_image_documents_to_all_formats(self):
         for filename in IMAGE_FILES:
-            stem = Path(filename).stem
-            self.convert_to_all_formats(filename, f"Images.{stem}")
+            doc = aw.Document(MY_DIR + filename)
+            stem = filename.removesuffix(".docx")
+            for ext, save_format in OUTPUT_FORMATS.items():
+                doc.save(ARTIFACTS_DIR + f"Images.{stem}.{ext}", save_format)
+
+            shapes = [node.as_shape() for node in doc.get_child_nodes(aw.NodeType.SHAPE, True)]
+            images = len([shape for shape in shapes if shape.has_image])
+            markdown = output_text(ARTIFACTS_DIR + f"Images.{stem}.md")
+            assert markdown.count("![") == images, f"{filename}: one Markdown image per picture"
+
+            import pdfplumber  # from the dev extra: pip install aspose-words-foss[dev]
+
+            with pdfplumber.open(ARTIFACTS_DIR + f"Images.{stem}.pdf") as pdf:
+                assert sum(len(page.images) for page in pdf.pages) >= images, f"{filename}: pictures in the PDF"
+
+            text = output_text(ARTIFACTS_DIR + f"Images.{stem}.txt")
+            assert text_lines(text) == text_lines(doc.to_string(aw.SaveFormat.TEXT)), f"{filename}: the text is kept"
 
 
 if __name__ == "__main__":
-    examples = WorkingWithImages()
-
-    print("=== Image Document Examples ===\n")
-    for f in IMAGE_FILES:
-        print(f"  {f} -> md, pdf, txt")
-    examples.test_image_documents_to_all_formats()
-    print("  Done.")
-    print(f"\nOutput files are in: {ARTIFACTS_DIR}")
+    WorkingWithImages.run_all()

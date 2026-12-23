@@ -1,0 +1,14 @@
+from enum import IntFlag
+
+
+class CompareOptions(IntFlag):
+    None_ = 0
+    IgnoreCase = 1
+    IgnoreNonSpace = 2
+    IgnoreSymbols = 4
+    IgnoreKanaType = 8
+    IgnoreWidth = 16
+    NumericOrdering = 32
+    OrdinalIgnoreCase = 268435456
+    StringSort = 536870912
+    Ordinal = 1073741824
