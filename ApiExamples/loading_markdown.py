@@ -11,16 +11,11 @@ Run:
 
 import base64
 import io
-import sys
+import zipfile
 from pathlib import Path
 
-_HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(_HERE))
-sys.path.append(str(_HERE.parent))  # append: must not shadow an installed wheel
-
-import aspose.words_foss as aw  # noqa: E402
-import aspose.words_foss.drawing as awd  # noqa: E402
-from docs_examples_base import DocsExamplesBase, ARTIFACTS_DIR  # noqa: E402
+import aspose.words_foss as aw
+from docs_examples_base import ARTIFACTS_DIR, DocsExamplesBase
 
 MARKDOWN_TEXT = """# Release Notes
 
@@ -88,9 +83,8 @@ class LoadingMarkdown(DocsExamplesBase):
         doc.save(ARTIFACTS_DIR + "LoadingMarkdown.RoundTrip.md", aw.SaveFormat.MARKDOWN)
         # ExEnd:MarkdownRoundTrip
 
-        result = Path(ARTIFACTS_DIR + "LoadingMarkdown.RoundTrip.md").read_text(
-            encoding="utf-8-sig"
-        ).replace("\r\n", "\n")
+        result = Path(ARTIFACTS_DIR + "LoadingMarkdown.RoundTrip.md").read_text(encoding="utf-8-sig")
+        result = result.replace("\r\n", "\n")
 
         assert "# Release Notes" in result
         assert "**bold**" in result
@@ -119,10 +113,7 @@ class LoadingMarkdown(DocsExamplesBase):
         """A Markdown source with several headings, a base64 image, and repeated links,
         saved to DOCX and PDF with the image embedded and the links clickable."""
         # ExStart:SaveMarkdownWithImageToDocxAndPdf
-        doc = aw.Document(
-            io.BytesIO(MARKDOWN_WITH_IMAGE_AND_LINK.encode("utf-8")),
-            aw.loading.MarkdownLoadOptions(),
-        )
+        doc = aw.Document(io.BytesIO(MARKDOWN_WITH_IMAGE_AND_LINK.encode("utf-8")), aw.loading.MarkdownLoadOptions())
         docx_path = ARTIFACTS_DIR + "LoadingMarkdown.WithImage.docx"
         pdf_path = ARTIFACTS_DIR + "LoadingMarkdown.WithImage.pdf"
         doc.save(docx_path, aw.SaveFormat.DOCX)
@@ -135,23 +126,17 @@ class LoadingMarkdown(DocsExamplesBase):
         ours = [sh for sh in shapes if sh.image_data.image_bytes == expected_png]
         assert len(ours) == 1
         assert ours[0].has_image
-        assert ours[0].image_data.image_type == awd.ImageType.PNG
+        assert ours[0].image_data.image_type == aw.drawing.ImageType.PNG
 
         # Re-read the saved .docx from disk to confirm the image survived the round trip,
         # not just the in-memory Document.
         reloaded = aw.Document(docx_path)
-        saved_shapes = [
-            n.as_shape()
-            for n in reloaded.get_child_nodes(aw.NodeType.SHAPE, True)
-            if n.as_shape().has_image
-        ]
-        assert [sh for sh in saved_shapes if sh.image_data.image_bytes == expected_png]
+        saved_shapes = [n.as_shape() for n in reloaded.get_child_nodes(aw.NodeType.SHAPE, True)]
+        assert [sh for sh in saved_shapes if sh.has_image and sh.image_data.image_bytes == expected_png]
 
         # Both headings ("Learn more" / "Get started") kept their own heading style,
         # and both links became real, clickable "<w:hyperlink>" elements pointing at
         # products.aspose.com -- not literal "[text](url)" text.
-        import zipfile
-
         with zipfile.ZipFile(docx_path) as zf:
             document_xml = zf.read("word/document.xml").decode("utf-8")
             rels_xml = zf.read("word/_rels/document.xml.rels").decode("utf-8")
@@ -160,7 +145,7 @@ class LoadingMarkdown(DocsExamplesBase):
         assert rels_xml.count(f'Target="{PRODUCT_URL}"') >= 1
 
         # Same check on the PDF: two real clickable link annotations, not styled text.
-        import pdfplumber
+        import pdfplumber  # from the dev extra: pip install aspose-words-foss[dev]
 
         with pdfplumber.open(pdf_path) as pdf:
             links = [link for page in pdf.pages for link in page.hyperlinks]
@@ -168,20 +153,4 @@ class LoadingMarkdown(DocsExamplesBase):
 
 
 if __name__ == "__main__":
-    examples = LoadingMarkdown()
-
-    print("=== Loading Markdown Examples ===\n")
-
-    print("  Load from bytes...")
-    examples.test_load_markdown_from_bytes()
-    print("  Load from stream...")
-    examples.test_load_markdown_from_stream()
-    print("  Round-trip preserves source...")
-    examples.test_markdown_round_trip_preserves_source()
-    print("  Preserve empty lines...")
-    examples.test_preserve_empty_lines()
-    print("  Save Markdown with base64 image to DOCX and PDF...")
-    examples.test_save_markdown_with_base64_image_to_docx_and_pdf()
-
-    print("\n  All examples passed.")
-    print(f"  Output files are in: {ARTIFACTS_DIR}")
+    LoadingMarkdown.run_all()

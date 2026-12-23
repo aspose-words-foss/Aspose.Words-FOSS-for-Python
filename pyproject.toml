@@ -1,24 +1,30 @@
 [project]
 name = "aspose-words-foss"
-version = "26.7.0"
-description = "Lightweight free open-source alternative to Aspose.Words — convert DOCX, DOC, RTF to Markdown, text, and PDF"
+version = "26.12.0"
+description = "Free open-source alternative to Aspose.Words — convert DOCX, DOC, RTF to Markdown, text, and PDF"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
 authors = [
     {name = "Aspose"}
 ]
 keywords = [
-    "word", "docx", "doc", "rtf", "markdown", "pdf",
-    "aspose", "office", "openxml", "document", "convert",
+    "word", "docx", "doc", "markdown", "pdf", "flat-opc",
+    "aspose", "aspose-words", "office", "openxml", "document", "convert",
 ]
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.10"
 dependencies = [
-    "olefile>=0.46",
+    "cryptography",
+    "fonttools",
     "fpdf2>=2.7.5",
-    "pydantic>=2.0.0"
+    "lxml",
+    "numpy>=1.24",
+    "olefile>=0.46",
+    "Pillow>=10.4",
+    "pycryptodome",
+    "pydantic>=2.0.0",
+    "skia-python",
 ]
-
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -40,27 +46,21 @@ Repository = "https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Python"
 Issues = "https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Python/issues"
 
 [project.optional-dependencies]
+dev = ["pytest", "pdfplumber"]
+
+[dependency-groups]
 dev = [
-    "Pillow>=10.0.0",
-    "pytest>=9.0.2",
+    "pytest",
+    "pdfplumber",
 ]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-python_files = ["test_*.py"]
-
-[tool.black]
-line-length = 100
-target-version = ["py310", "py311", "py312"]
-
-[tool.mypy]
-python_version = "3.10"
-warn_return_any = true
-warn_unused_configs = true
+[tool.uv]
+compile-bytecode = true
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["aspose"]
+only-include = ["src"]
+sources = ["src"]
