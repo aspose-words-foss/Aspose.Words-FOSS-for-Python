@@ -191,14 +191,16 @@ class ImageDataCore:
             self.__image_data_source.image_bytes = None
             return
 
+        old = self.__image_data_source.image_bytes
+
         # WORDSJAVA-1333 In case of ICO file, analyze ico header and extract internal bmp/png image.
         if imageutil.is_ico(value):
             self.__image_data_source.image_bytes = ImageDataCore.get_ico_image_bytes(value, 0)
         else:
             self.__image_data_source.image_bytes = ImageDataCore.get_image_bytes(value)
 
-        # why: getattr - a glossary document has no load format
-        if self.is_link and getattr(self.__document, "original_load_format", None) == LoadFormat.Markdown:
+        # why: the validator sets the same bytes on saving; getattr - a glossary document has no load format
+        if self.is_link and self.__image_data_source.image_bytes != old and getattr(self.__document, "original_load_format", None) == LoadFormat.Markdown:
             self.__image_data_source.source_full_name = ""
 
     @property

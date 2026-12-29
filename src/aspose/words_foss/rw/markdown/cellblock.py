@@ -119,7 +119,7 @@ class CellBlock(InlineContainerBlock):
         if len(self.opening) != 0 and len(self.closing) == 0 and self.content_line.strip() == "":
             return False
 
-        self.content_lines.append(self.content_line)
+        self.content_lines.append(self.content_line.replace("\\|", "|"))
         return True
 
     @property

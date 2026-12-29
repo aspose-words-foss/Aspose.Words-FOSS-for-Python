@@ -5,11 +5,12 @@ document (``LoadOptions.base_uri`` or the folder of the opened file). Anything e
 path, a way out of the folder, a stream without a base folder, a missing or non-image file) stays a link with a
 DataLoss warning. A ``LoadOptions.resource_loading_callback`` set by the user replaces this policy entirely.
 """
-# not-module-names: has_file_scheme unescape_href
+# not-module-names: has_file_scheme
 from __future__ import annotations
 
 import ntpath
 import os
+from urllib.parse import unquote
 
 from aspose.foundation.base import uriutil
 from aspose.foundation.images import imageutil
@@ -52,7 +53,7 @@ def is_inside(base: str, path: str) -> bool:
 def resolve(base: str | None, uri: str) -> str | None:
     """Real path of *uri* inside *base*, or None if it is not allowed; the file itself may be missing."""
     # why: checked after unescaping too, "%2F" and "%5C" are separators once decoded
-    path = uriutil.unescape_href(uri)
+    path = unquote(uri)  # why: the escaped bytes are UTF-8; unescape_href takes each for a character
     if base is None or not is_relative_path(uri) or not is_relative_path(path):
         return None
     path = os.path.normpath(os.path.join(base, path))
