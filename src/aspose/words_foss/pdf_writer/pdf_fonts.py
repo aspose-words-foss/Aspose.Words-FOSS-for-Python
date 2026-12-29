@@ -34,7 +34,7 @@ import logging
 import os
 from contextlib import contextmanager, nullcontext
 from copy import deepcopy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Callable, ContextManager, Iterator, Optional
 
 from fpdf import FPDF
@@ -48,6 +48,7 @@ from aspose.words_foss.pdf_writer import complex_text, font_fallback
 from aspose.words_foss.pdf_writer.complex_text import PREBASE_SCRIPTS
 from aspose.words_foss.pdf_writer.constants import FIT_EPS_MM, FPDF_BASELINE_FONT_RATIO
 from aspose.words_foss.pdf_writer.font_fallback import (
+    CJK_SCRIPTS,
     COMPLEX_SCRIPTS,
     NO_HINTS,
     RTL_SCRIPTS,
@@ -1312,6 +1313,9 @@ class AwFPDF(FPDF):
             fb = font_fallback.resolve(
                 cache.index, choice, cp, hints, lambda c: root.glyphs.glyph(c)[2], ordering
             )
+            if fb.script in CJK_SCRIPTS:
+                ordering = font_fallback.cid_ordering(cp, hints, fb.face, context)
+                fb = replace(fb, pdf_name=font_fallback.cjk_pdf_name(cache.index, cp, hints, fb.face, ordering))
             cache[cache_key] = fb
         ctx = self._aw_ctx
         face = fb.face
@@ -1370,17 +1374,15 @@ class AwFPDF(FPDF):
         return font
 
     def _aw_cid_key(
-        self, root: AwFont, face: Optional[FaceInfo], ordering: str, pdf_name: str = ""
+        self, root: AwFont, face: Optional[FaceInfo], ordering: str, pdf_name: str
     ) -> Optional[str]:
-        """Key of the CID font of *face* for *ordering*, named *pdf_name* (the
-        run's East Asian font; the face's own name when empty).  *face*
-        ``None``: no installed CJK font has the character - a font named
-        after the run's East Asian font, else a usual one of the collection."""
+        """Key of the CID font of *face* for *ordering*, named *pdf_name*
+        (``font_fallback.cjk_pdf_name``).  *face* ``None``: no installed CJK
+        font has the character - a font that is only named."""
         bold, italic = root.choice.bold, root.choice.italic
         if face is None:
             generic = root.choice.face.generic or "sans"
-            name = font_fallback.virtual_cjk_name(ordering, pdf_name, generic)
-            face = _virtual_faces(name, generic)
+            face = _virtual_faces(pdf_name, generic)
             choice = face_choice(face, bold, italic, reason="not installed")
             glyphs: Optional[_FaceGlyphs] = _VIRTUAL_GLYPHS
         else:

@@ -1,6 +1,7 @@
 """Table (``<w:tbl>``) rendering — rows, cells, borders, shading."""
 
-
+from bisect import bisect_right
+from itertools import accumulate
 from typing import Mapping, Optional
 
 from aspose.words_foss import light_document_model as ldm
@@ -140,7 +141,7 @@ def _render_tcMar(fmt: ldm.FossCellFormat) -> str:
     return el("w:tcMar", None, children)
 
 
-def _tcPr(cell: ldm.FossCell) -> str:
+def _tcPr(cell: ldm.FossCell, grid_span: int = 1) -> str:
     """Build a ``<w:tcPr>`` honouring the OOXML schema order.
 
     ``CT_TcPrBase`` requires:
@@ -165,6 +166,9 @@ def _tcPr(cell: ldm.FossCell) -> str:
         )
     else:
         children.append(el("w:tcW", _preferred_width_attrs(fmt.preferred_width)))
+
+    if grid_span > 1:
+        children.append(el("w:gridSpan", {"w:val": grid_span}))
 
     if fmt.horizontal_merge == 1:
         children.append(el("w:hMerge", {"w:val": "restart"}))
@@ -228,6 +232,7 @@ def _render_cell(
     cell: ldm.FossCell,
     rels: dict,
     *,
+    grid_span: int = 1,
     num_id_map: Mapping[int, int] = _EMPTY_NUM_ID_MAP,
     image_state: Optional[ImageRenderState] = None,
     bookmark_state: Optional[BookmarkState] = None,
@@ -243,7 +248,7 @@ def _render_cell(
     when its last block is a nested table.
     """
     children: list[str] = []
-    tcPr = _tcPr(cell)
+    tcPr = _tcPr(cell, grid_span)
     if tcPr:
         children.append(tcPr)
 
@@ -271,7 +276,7 @@ def _render_cell(
     return el("w:tc", None, children)
 
 
-def _trPr(row: ldm.FossRow) -> str:
+def _trPr(row: ldm.FossRow, grid_after: int = 0) -> str:
     """Build a ``<w:trPr>`` honouring the OOXML schema order.
 
     ``CT_TrPrBase`` requires:
@@ -285,6 +290,8 @@ def _trPr(row: ldm.FossRow) -> str:
     # corruption (other parsers accept it silently).
     if fmt.conditional_style:
         children.append(el("w:cnfStyle", {"w:val": fmt.conditional_style.to_val()}))
+    if grid_after:
+        children.append(el("w:gridAfter", {"w:val": grid_after}))
     if not fmt.allow_break_across_pages:
         children.append(el("w:cantSplit"))
     if fmt.height > 0:
@@ -301,6 +308,8 @@ def _render_row(
     row: ldm.FossRow,
     rels: dict,
     *,
+    grid_spans: list[int],
+    grid_after: int = 0,
     num_id_map: Mapping[int, int] = _EMPTY_NUM_ID_MAP,
     image_state: Optional[ImageRenderState] = None,
     bookmark_state: Optional[BookmarkState] = None,
@@ -314,14 +323,15 @@ def _render_row(
         children.append(
             el("w:tblPrEx", None, _render_tblW(row.preferred_width))
         )
-    trPr = _trPr(row)
+    trPr = _trPr(row, grid_after)
     if trPr:
         children.append(trPr)
-    for c in row.cells:
+    for c, grid_span in zip(row.cells, grid_spans):
         children.append(
             _render_cell(
                 c,
                 rels,
+                grid_span=grid_span,
                 num_id_map=num_id_map,
                 image_state=image_state,
                 bookmark_state=bookmark_state,
@@ -420,17 +430,26 @@ def _tblPr(
     return el("w:tblPr", None, children)
 
 
-def _tblGrid(table: ldm.FossTable) -> str:
-    """Emit a ``<w:tblGrid>`` with per-column widths from row 0."""
-    if not table.rows:
-        return el("w:tblGrid")
-    cells = table.rows[0].cells
-    cols: list[str] = []
-    for cell in cells:
-        width = cell.cell_format.width
-        attrs = {"w:w": pt_to_twips(width) if width > 0 else 2400}
-        cols.append(el("w:gridCol", attrs))
-    return el("w:tblGrid", None, cols)
+def _grid(table: ldm.FossTable) -> tuple[list[int], list[tuple[list[int], int]]]:
+    """Grid column widths (twips) and, for each row, the columns its cells span and those left after it."""
+    rows = [[cell.cell_format.width for cell in row.cells] for row in table.rows]
+    columns = [pt_to_twips(width) if width > 0 else 2400 for width in rows[0]] if rows else []
+    unmerged = [([1] * len(row), 0) for row in rows]
+    if any(width <= 0 for row in rows for width in row):
+        return columns, unmerged
+    edges = [[0, *map(pt_to_twips, accumulate(row))] for row in rows]
+    lines = [0]
+    for edge in sorted({edge for row in edges for edge in row}):
+        # why: the same edge, rounded to whole twips in each row, differs by one at most
+        if edge > lines[-1] + 1:
+            lines.append(edge)
+    places = [[bisect_right(lines, edge) for edge in row] for row in edges]
+    spans = [[b - a for a, b in zip(row, row[1:])] for row in places]
+    if any(span < 1 for row in spans for span in row):  # a cell narrower than the rounding
+        return columns, unmerged
+    if len(lines) - 1 != len(columns):
+        columns = [b - a for a, b in zip(lines, lines[1:])]
+    return columns, [(row, len(columns) - sum(row)) for row in spans]
 
 
 def render_table(
@@ -455,12 +474,15 @@ def render_table(
     tblPr = _tblPr(table, style_id_map=style_id_map)
     if tblPr:
         children.append(tblPr)
-    children.append(_tblGrid(table))
-    for r in table.rows:
+    columns, rows = _grid(table)
+    children.append(el("w:tblGrid", None, [el("w:gridCol", {"w:w": width}) for width in columns]))
+    for r, (grid_spans, grid_after) in zip(table.rows, rows):
         children.append(
             _render_row(
                 r,
                 rels,
+                grid_spans=grid_spans,
+                grid_after=grid_after,
                 num_id_map=num_id_map,
                 image_state=image_state,
                 bookmark_state=bookmark_state,

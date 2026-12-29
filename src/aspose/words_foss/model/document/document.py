@@ -115,8 +115,12 @@ class Document(Document_partial_part_1, Document_partial_part_2, Document_partia
     def __init__(self, stream: typing.IO[bytes], /) -> None: ...
     @overload
     def __init__(self, stream: typing.IO[bytes], loadOptions: LoadOptions, /) -> None: ...
-    def __init__(self, documentCtorMode: DocumentCtorMode | typing.IO[bytes] | str = ..., loadOptions: LoadOptions = ..., increaseCredit: bool = ..., /) -> None:
+    @overload
+    def __init__(self, fileName: os.PathLike[str], loadOptions: LoadOptions = ..., /) -> None: ...
+    def __init__(self, documentCtorMode: DocumentCtorMode | typing.IO[bytes] | str | os.PathLike[str] = ..., loadOptions: LoadOptions = ..., increaseCredit: bool = ..., /) -> None:
         from aspose.words_foss_bridge.routing import open_via_gateway
+        if isinstance(documentCtorMode, os.PathLike):
+            documentCtorMode = os.fspath(documentCtorMode)
         docx = open_via_gateway(documentCtorMode, loadOptions)
         if docx is not None:
             documentCtorMode, loadOptions, source_format = docx

@@ -60,7 +60,10 @@ class ImageDescriptionBlock(ReferenceBlock):
         return BlockType.ImageDescription
 
     def write(self, context: MarkdownReaderContext) -> None:
-        # Normally, there cannot be ImageDescription without corresponding LinkDestination.
+        # why: an unresolved reference (``![foo *bar*][]``) has no destination: its text is written.
+        if self.link_destination_block is None:
+            super().write(context)
+            return
 
         # FOSS Storing an SVG image the way OOXML does requires a rasterized PNG fallback,
         # which depends on the removed rendering subsystem. Rather than throw while trying to
@@ -79,7 +82,12 @@ class ImageDescriptionBlock(ReferenceBlock):
         shape.name = self.definition_label
 
         # WORDSNET-21685 Update shape size from the actual image bytes.
-        resource_loader = HtmlResourceLoader(doc.resource_loading_callback, doc.warning_callback)
+        callback = doc.resource_loading_callback
+        if callback is None:
+            from aspose.words_foss_bridge.local_images import LocalImagesOnly
+            callback = LocalImagesOnly(doc)
+        resource_loader = HtmlResourceLoader(callback, doc.warning_callback)
         resource_loader.update_shape(shape)
+        shape.image_data.source_full_name = self.link_destination_block.uri  # why: a picture set drops the address (168)
 
         context.builder.insert_node(shape)

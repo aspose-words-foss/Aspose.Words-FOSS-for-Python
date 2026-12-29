@@ -14,16 +14,16 @@ keywords = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "cryptography",
-    "fonttools",
-    "fpdf2>=2.7.5",
-    "lxml",
+    "cryptography>=42.0.0",
+    "fonttools>=4.51.0",
+    "fpdf2>=2.8.9,<2.10",  # why: the PDF writer uses its private methods; checked with 2.8.9 and 2.9.0
+    "lxml>=5.0.0",
     "numpy>=1.24",
     "olefile>=0.46",
     "Pillow>=10.4",
-    "pycryptodome",
+    "pycryptodome>=3.19.0",
     "pydantic>=2.0.0",
-    "skia-python",
+    "skia-python>=138.0",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -34,6 +34,8 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Office/Business",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Text Processing :: Markup",
@@ -44,6 +46,7 @@ classifiers = [
 Homepage = "https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Python"
 Repository = "https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Python"
 Issues = "https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Python/issues"
+Changelog = "https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Python/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest", "pdfplumber"]

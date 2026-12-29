@@ -36,6 +36,9 @@ class CssIdentifierValue(CssValue):
     def __hash__(self) -> int:
         return self.get_hash_code()
 
+    def __eq__(self, other: object) -> bool:
+        return self.equals(other)
+
     def parse_as_color(self) -> DrColor:
         return csscolorparser.parse_color_name(self.__identifier)
 

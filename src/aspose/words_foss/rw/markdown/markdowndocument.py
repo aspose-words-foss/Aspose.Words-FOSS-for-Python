@@ -103,13 +103,11 @@ class MarkdownDocument(ContainerBlock):
                         link_definition_block.try_parse(link_definition_content.to_string(), 0)
                         link_definition_content.length = 0
                         if link_definition_block.is_valid():
-                            end_content_index = 0
                             if link_definition_block.reference not in self.__link_definitions:
                                 self.__link_definitions[link_definition_block.reference] = link_definition_block
-                            remove_count = end_content_index - start_content_index + 1
-                            if remove_count < 0:
-                                raise ArgumentOutOfRangeException("count", "Non-negative number required.")
-                            del content_lines[start_content_index:start_content_index + remove_count]
+                            # why: the current line is not a part of the definition, it is parsed again.
+                            del content_lines[start_content_index:end_content_index]
+                            end_content_index = start_content_index
                             link_definition_block = LinkDefinitionBlock()
                         else:
                             end_content_index += 1

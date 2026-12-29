@@ -30,6 +30,9 @@ def parse_fib(wd: bytes) -> FibData:
     # Flags at offset 10
     flags = struct.unpack_from("<H", wd, 10)[0]
     fib.f_which_tbl_stm = bool(flags & 0x0200)
+    if flags & 0x0100:  # fEncrypted
+        from aspose.words_foss.model.document.unsupportedfileformatexception import UnsupportedFileFormatException
+        raise UnsupportedFileFormatException("FOSS: encrypted DOC files are not supported in the Aspose.Words FOSS version.")
 
     # FibRgW97
     csw = struct.unpack_from("<H", wd, 32)[0]

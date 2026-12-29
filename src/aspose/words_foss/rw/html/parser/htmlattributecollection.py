@@ -85,7 +85,7 @@ class HtmlAttributeCollection:
                 return defaultValue
             return parse_integer_in_range(attribute.value, defaultValue, maxValue)
 
-        if isinstance(defaultValue, str):
+        if defaultValue is None or isinstance(defaultValue, str):
             return attribute.value if attribute is not None else defaultValue
 
         if attribute is None:

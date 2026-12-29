@@ -6,6 +6,7 @@ import typing
 from typing import TYPE_CHECKING, overload
 
 from dotnet.exceptions import Exception
+from aspose.words_foss.model.document.loadformat import LoadFormat
 from aspose.foundation._lazy_import import lazy as _lazy_import
 if TYPE_CHECKING:
     from aspose.foundation.base import argumentutil
@@ -195,6 +196,10 @@ class ImageDataCore:
             self.__image_data_source.image_bytes = ImageDataCore.get_ico_image_bytes(value, 0)
         else:
             self.__image_data_source.image_bytes = ImageDataCore.get_image_bytes(value)
+
+        # why: getattr - a glossary document has no load format
+        if self.is_link and getattr(self.__document, "original_load_format", None) == LoadFormat.Markdown:
+            self.__image_data_source.source_full_name = ""
 
     @property
     def image_size(self) -> ImageSize:

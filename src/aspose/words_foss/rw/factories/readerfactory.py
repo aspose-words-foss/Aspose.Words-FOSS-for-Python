@@ -47,19 +47,19 @@ def create_html_document_inserter(html: str, insertionOptions: HtmlInsertOptions
 
 def create_reader(stream: typing.IO[bytes], loadOptions: LoadOptions, loadFormat: LoadFormat, fileFormatInfo: FileFormatInfo, document: Document) -> IDocumentReader:
     if loadFormat in (LoadFormat.Doc, LoadFormat.Dot, LoadFormat.DocPreWord60):
-        raise NotSupportedException("FOSS")
+        raise NotSupportedException(f"FOSS: {loadFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
     if loadFormat == LoadFormat.Html:
         raise NotSupportedException("FOSS: HTML file format is not supported in the Aspose.Words FOSS version.")
     if loadFormat in (LoadFormat.Mhtml, LoadFormat.Mobi, LoadFormat.Azw3, LoadFormat.Chm, LoadFormat.Epub, LoadFormat.Rtf, LoadFormat.WordML):
-        raise NotSupportedException("FOSS")
+        raise NotSupportedException(f"FOSS: {loadFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
     if loadFormat in (LoadFormat.Docx, LoadFormat.Docm, LoadFormat.Dotx, LoadFormat.Dotm, LoadFormat.FlatOpc, LoadFormat.FlatOpcMacroEnabled, LoadFormat.FlatOpcTemplate, LoadFormat.FlatOpcTemplateMacroEnabled):
         return OpenXmlDocumentReader(stream, loadOptions, fileFormatInfo, document)
     if loadFormat in (LoadFormat.Odt, LoadFormat.Ott):
-        raise NotSupportedException("FOSS")
+        raise NotSupportedException(f"FOSS: {loadFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
     if loadFormat == LoadFormat.Text:
         return TxtReader(stream, loadOptions, fileFormatInfo, document)
     if loadFormat == LoadFormat.Markdown:
         return MarkdownReader(stream, loadOptions, fileFormatInfo, document)
     if loadFormat in (LoadFormat.Pdf, LoadFormat.Xml, LoadFormat.MsWorks):
-        raise NotSupportedException("FOSS")
+        raise NotSupportedException(f"FOSS: {loadFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
     raise UnsupportedFileFormatException("Unsupported file format: " + loadFormat.name)

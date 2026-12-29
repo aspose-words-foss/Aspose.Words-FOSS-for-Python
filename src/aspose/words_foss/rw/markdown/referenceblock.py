@@ -3,6 +3,7 @@ from __future__ import annotations
 from abc import abstractmethod
 
 from aspose.words_foss.rw.markdown.containerblock import ContainerBlock
+from aspose.words_foss.rw.markdown.blocktype import BlockType
 from typing import TYPE_CHECKING
 from aspose.foundation._lazy_import import lazy as _lazy_import
 if TYPE_CHECKING:
@@ -102,13 +103,22 @@ class ReferenceBlock(ContainerBlock):
         raise NotImplementedError
 
     def resolve(self, linkDefinitions: dict[str, LinkDefinitionBlock], unresolvedLinks: list[ReferenceBlock]) -> bool:
+        # why: only ``[...]`` is a label; in ``[foo]![bar]`` the image is a block of its own.
+        previous_waits = (len(unresolvedLinks) > 0 and self.type_ == BlockType.LinkText
+                          and unresolvedLinks[-1] is self.previous_sibling)
         if self.resolve_core(self.label, linkDefinitions):
-            if self.is_full_reference_text() and len(unresolvedLinks) > 0:
+            if previous_waits and self.is_full_reference_text():
                 link_label_block = unresolvedLinks.pop()
-                link_label_block.resolve_core(self.label, linkDefinitions)
-                link_label_block.set_raw_text(self.__raw_text)
+                # why: ``![foo][bar]`` with both labels defined keeps the address of foo, as .NET does.
+                if link_label_block.type_ != BlockType.ImageDescription or not link_label_block.has_link_destination():
+                    link_label_block.resolve_core(self.label, linkDefinitions)
+                    link_label_block.set_raw_text(self.__raw_text)
                 return True
+            unresolvedLinks.append(self)
         elif self.is_collapsed_reference_text():
+            # why: after ``[foo][]`` the next label is a link of its own.
+            if previous_waits and self.previous_sibling.has_link_destination():
+                unresolvedLinks.pop()
             return True
         else:
             unresolvedLinks.append(self)

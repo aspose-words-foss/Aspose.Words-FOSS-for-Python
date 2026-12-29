@@ -2,6 +2,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, overload
 
+from aspose.words_foss import _fast_blocks
 from aspose.foundation._lazy_import import lazy as _lazy_import
 if TYPE_CHECKING:
     from aspose.foundation.base import stringutil
@@ -34,6 +35,8 @@ class Block(ABC):
         self.__content_line: str = ""
         self.__closing: str = ""
         self.__closing_indentation: str = ""
+        self._place = 0
+        self._open_children = ()
 
     @property
     def action(self) -> BlockAction:
@@ -53,7 +56,10 @@ class Block(ABC):
         raise NotImplementedError
 
     def close(self) -> None:
-        self.__is_opened = False
+        if self.__is_opened:
+            self.__is_opened = False
+            if self.__parent is not None and not self._open_children:
+                _fast_blocks.closed(self)
 
     def close_parents(self, type: BlockType) -> None:
         cur_parent = self.__parent
@@ -161,6 +167,19 @@ class Block(ABC):
         return None
 
     def get_previous_deep_traversed(self, isOpened: bool, *types: BlockType) -> "Block":
+        if not isOpened:
+            return self._previous_deep_traversed_port(isOpened, *types)
+        parent = self.__parent
+        place = self.index
+        while parent is not None:
+            for block in reversed(parent._open_children):
+                if block.__is_opened and block.type_ in types and (place is None or block.index < place):
+                    return block
+            place = None
+            parent = parent.__parent
+        return None
+
+    def _previous_deep_traversed_port(self, isOpened: bool, *types: BlockType) -> "Block":
         parent = self.parent
         cur_parent = parent
         while cur_parent is not None:
@@ -173,14 +192,12 @@ class Block(ABC):
         return None
 
     def get_previous_sibling(self, *types: BlockType) -> "Block":
-
-        prev_index = self.index - 1
-        while prev_index >= 0:
-            previous_sibling = self.parent[prev_index]
-            for type_ in types:
-                if previous_sibling.type_ == type_:
-                    return previous_sibling
-            prev_index -= 1
+        if self.__parent is None or self.__parent._child_types.isdisjoint(types):
+            return None
+        blocks = self.__parent._ContainerBlock__child_blocks
+        for i in range(self.index - 1, -1, -1):
+            if blocks[i].type_ in types:
+                return blocks[i]
         return None
 
     def get_right_indentation(self, txtLine: str, start: int) -> str:
@@ -218,14 +235,21 @@ class Block(ABC):
 
     @property
     def index(self) -> int:
-        if self.parent is not None:
-            for i in range(self.parent.count):
-                if self.parent[i] is self:
-                    return i
-        return -1
+        if self.__parent is None:
+            return -1
+        blocks = self.__parent._ContainerBlock__child_blocks
+        i = min(self._place, len(blocks) - 1)
+        while i >= 0 and blocks[i] is not self:
+            i -= 1
+        if i >= 0:
+            self._place = i
+        return i
 
     def invert(self) -> None:
-        self.__is_opened = not self.__is_opened
+        if self.__is_opened:
+            self.close()
+        else:
+            self.open()
 
     def invert_parents(self, type: BlockType) -> None:
         cur_parent = self.__parent
@@ -274,7 +298,10 @@ class Block(ABC):
         return self.parent[next_index] if next_index < self.parent.count else None
 
     def open(self) -> None:
-        self.__is_opened = True
+        if not self.__is_opened:
+            self.__is_opened = True
+            if self.__parent is not None and not self._open_children:
+                _fast_blocks.opened(self)
 
     def open_parents(self, type: BlockType) -> None:
         cur_parent = self.__parent

@@ -47,5 +47,6 @@ def save_markdown(doc, path, options=None) -> None:
     """
     from aspose.words_foss.document import FossDocument  # FOSS; imported on the first Markdown save only
     # OfficeMath as text: the default (and only supported) Markdown OfficeMathExportMode.
-    ldm_doc = prerender.to_ldm(doc, math_as_text=True, writer=Writer.MD)
+    embed = options is not None and (options.export_images_as_base64 or bool(options.images_folder))
+    ldm_doc = prerender.to_ldm(doc, math_as_text=True, writer=Writer.MD, link_local_images=not embed)
     FossDocument._save_as_markdown(None, Path(path), ldm_doc, options)

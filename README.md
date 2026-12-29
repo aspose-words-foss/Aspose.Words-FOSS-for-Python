@@ -79,6 +79,8 @@ flowchart TD
   `soft_line_break_character`). Markdown import also supports inline and fenced code,
   embedded base64 images, and hyperlinks that remain clickable when exported to DOCX
   or PDF.
+- Markdown images are embedded when they are local files next to the document; images at web
+  addresses are not downloaded by default — see [Load Images From Markdown](#load-images-from-markdown).
 - Extract plain text with `Document.get_text()`, or save it with `SaveFormat.TEXT`.
 
 ## Installation
@@ -121,13 +123,14 @@ python -c "import aspose.words_foss as aw; aw.Document(); print('aspose.words_fo
 
 ### Required Package Dependencies
 
-- `skia-python` — graphics and image processing.
-- `fpdf2` >=2.7.5 — PDF output.
+- `skia-python` >=138.0 — graphics and image processing.
+- `fpdf2` >=2.8.9, <2.10 — PDF output.
+- `fonttools` >=4.51.0 — reading fonts for PDF output.
 - `Pillow` >=10.4 — image decoding for PDF output and TIFF images.
-- `lxml` — XML processing (XPath in fields, Flat OPC).
+- `lxml` >=5.0.0 — XML processing (XPath in fields, Flat OPC).
 - `numpy` >=1.24 — TIFF image decoding.
 - `olefile` >=0.46 — reading Word 97-2003 `.doc` binary files.
-- `cryptography`, `pycryptodome` — encrypted documents and digital signatures.
+- `cryptography` >=42.0.0, `pycryptodome` >=3.19.0 — encrypted documents and digital signatures.
 - `pydantic` >=2.0.0 — the intermediate model used by the PDF and Markdown writers.
 
 ### Native and System Requirements
@@ -335,6 +338,35 @@ doc = aw.Document(io.BytesIO(b"# Title\n\n\nParagraph after two blank lines.\n")
 doc.save("notes.docx", aw.SaveFormat.DOCX)
 ```
 
+### Load Images From Markdown
+
+An image in Markdown is embedded when its address is a relative path inside the folder of the
+document (or inside `LoadOptions.base_uri`, which a document loaded from a stream needs). Saved
+back to Markdown, it keeps that relative address, unless `images_folder` or
+`export_images_as_base64` is set. Web
+addresses, absolute paths and paths leading out of that folder are never requested or read while
+the Markdown is loaded: the image stays a link in DOCX and Markdown and is shown as text in PDF,
+clickable for `http` and `https`. To load such images, or to choose which ones to load, set your own
+`resource_loading_callback`; it replaces this default for every image:
+
+```python
+from pathlib import Path
+import aspose.words_foss as aw
+
+class Images(aw.loading.IResourceLoadingCallback):
+    def resource_loading(self, args):
+        if args.original_uri == "https://example.com/logo.png":
+            args.set_data(Path("cache/logo.png").read_bytes())
+            return aw.loading.ResourceLoadingAction.USER_PROVIDED  # embedded
+        return aw.loading.ResourceLoadingAction.SKIP  # stays a link
+
+load_opts = aw.loading.MarkdownLoadOptions()
+load_opts.resource_loading_callback = Images()
+doc = aw.Document("report.md", load_opts)
+```
+
+Returning `ResourceLoadingAction.DEFAULT` lets the library request the address itself.
+
 </details>
 
 ## API Reference
@@ -363,7 +395,7 @@ the names it exposes are listed below.
 
 | Namespace | Names |
 |---|---|
-| `aw.loading` | `LoadOptions`, `MarkdownLoadOptions` |
+| `aw.loading` | `LoadOptions`, `MarkdownLoadOptions`, `IResourceLoadingCallback`, `ResourceLoadingAction`, `ResourceLoadingArgs` |
 | `aw.saving` | `OoxmlSaveOptions`, `OoxmlCompliance`, `CompressionLevel`, `Zip64Mode`, `MarkdownSaveOptions`, `MarkdownExportAsHtml`, `MarkdownLinkExportMode`, `MarkdownListExportMode`, `MarkdownEmptyParagraphExportMode`, `TableContentAlignment`, `PdfSaveOptions`, `PdfCompliance`, `PdfTextCompression`, `PdfImageCompression`, `PdfPageMode`, `PdfZoomBehavior`, `PdfFontEmbeddingMode`, `OutlineOptions`, `ColorMode` |
 | `aw.tables` | `Table`, `Row`, `Cell`, `RowFormat`, `CellFormat`, `CellMerge`, `CellVerticalAlignment`, `PreferredWidth`, `PreferredWidthType` |
 | `aw.lists` | `ListFormat`, `ListLevel`, `ListLabel` |

@@ -24,7 +24,11 @@ def read(stream: typing.IO[bytes], difatEntries: int, sectDifStart: int, difatSe
 
     # Read additional DIFAT sectors (if present).
     difat_sect = sectDifStart
+    sect_read = set()
     for _ in range(difatSectors):
+        if difat_sect in sect_read:
+            break
+        sect_read.add(difat_sect)
         stream.seek(sector.sector_to_offset(difat_sect, True))
         streamutil.read(stream, buf, 0, sector.SectorSize)
 

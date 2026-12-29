@@ -1,5 +1,7 @@
 from __future__ import annotations
 from aspose.words_foss.rw.markdown.inlinecontainerblock import InlineContainerBlock
+from aspose.words_foss.model.text import controlchar
+from aspose.words_foss.rw.markdown import markdownutil
 from typing import TYPE_CHECKING
 from aspose.foundation._lazy_import import lazy as _lazy_import
 if TYPE_CHECKING:
@@ -43,21 +45,10 @@ class CellBlock(InlineContainerBlock):
         return MarkdownBlockLevel.Leaf
 
     def get_closing(self, txtLine: str, start: int, end: int) -> str:
-        i = start
-        while i <= end:
-            if not 0 <= i < len(txtLine):
-                raise IndexError("string index out of range")
-            if self.is_opening_char(txtLine[i]):
-                break
-            i += 1
-
-        if i > end:
-            return ""
-
-        if end >= len(txtLine):
-            raise IndexError("Index and length must refer to a location within the string.")
-
-        return txtLine[i:end + 1]
+        i = txtLine.find(CellBlock.SeparatorChar, start, end + 1)
+        while i != -1 and markdownutil.is_escaped(txtLine, i):
+            i = txtLine.find(CellBlock.SeparatorChar, i + 1, end + 1)
+        return "" if i == -1 else txtLine[i:end + 1]
 
     def get_right_indentation(self, txtLine: str, start: int) -> str:
         return ""

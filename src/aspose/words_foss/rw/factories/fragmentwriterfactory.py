@@ -26,13 +26,13 @@ def create_fragment_writer(saveFormat: SaveFormat | SaveOptions, /) -> IDocument
     if isinstance(saveFormat, SaveOptions):
         save_format = saveFormat.save_format
         if save_format == SaveFormat.Html:
-            raise NotSupportedException("FOSS")
+            raise NotSupportedException("FOSS: saving to the HTML file format is not supported in the Aspose.Words FOSS version.")
         if save_format == SaveFormat.Text:
             return TxtDocumentFragmentWriter(saveFormat)
         raise InvalidOperationException(
             "Exporting fragments of a document in this format is not supported.")
     if saveFormat == SaveFormat.Html:
-        raise NotSupportedException("FOSS")
+        raise NotSupportedException("FOSS: saving to the HTML file format is not supported in the Aspose.Words FOSS version.")
     if saveFormat == SaveFormat.Text:
         return TxtDocumentFragmentWriter()
     raise InvalidOperationException(

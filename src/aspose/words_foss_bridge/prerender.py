@@ -247,6 +247,8 @@ _STYLE_NAMES: contextvars.ContextVar[set | None] = contextvars.ContextVar("bridg
 
 # Writer of the save the LDM is built for (None: every field), set by to_ldm.
 _WRITER: contextvars.ContextVar[Writer | None] = contextvars.ContextVar("bridge_writer", default=None)
+# to_ldm(link_local_images=...)
+_LINK_LOCAL_IMAGES: contextvars.ContextVar[bool] = contextvars.ContextVar("bridge_link_local_images", default=False)
 _WRITER_FIELDS: dict[tuple[type, Writer], list] = {}
 
 
@@ -412,18 +414,29 @@ def picture_name(sh) -> str:
         return ""
 
 
+def is_local_image(sh) -> bool:
+    """A picture embedded from a relative address of a Markdown source."""
+    link = sh.image_data.source_full_name
+    if not link or sh.document.original_load_format != aw.LoadFormat.MARKDOWN:
+        return False
+    from .local_images import is_relative_path
+    return is_relative_path(link)
+
+
 def image_data(sh) -> "ldm.FossImageData | None":
     idata = sh.image_data
     raw = idata.image_bytes
-    if not raw:
-        link = str(idata.source_full_name or "")
+    link = str(idata.source_full_name or "")
+    is_local = bool(raw) and is_local_image(sh)
+    if not raw or is_local and _LINK_LOCAL_IMAGES.get():
         if not link:
             return None
         # Linked picture ("Link to File", INCLUDEPICTURE \d): FOSS keeps it with empty bytes and the link as source;
-        # md_writer writes ![alt](link), pdf_writer skips it; no bytes, so no type (port derives it via UriUtil).
+        # md_writer writes ![alt](link), pdf_writer the text; no bytes, so no type (port derives it via UriUtil).
         return ldm.FossImageData(source_full_name=link, image_bytes=b"")
     return ldm.FossImageData(
-        source_full_name=str(idata.source_full_name or picture_name(sh) or sh.name or ""),
+        # why: files in images_folder would overwrite each other if named after a/logo.png and b/logo.png
+        source_full_name=("" if is_local else link) or picture_name(sh) or str(sh.name or ""),
         image_type=int(idata.image_type),
         image_bytes=bytes(raw),
         crop_left=float(idata.crop_left) * SRC_RECT_SCALE, crop_top=float(idata.crop_top) * SRC_RECT_SCALE,
@@ -445,7 +458,8 @@ def shape(sh, ctx: Ctx, group_rect: "tuple | None" = None) -> "ldm.FossShape | N
         return out
     has_image = bool(sh.has_image) or bool(sh.image_data is not None and sh.image_data.is_link_only
                                            and sh.image_data.source_full_name)
-    if has_image and sh.image_data.image_bytes and int(sh.image_data.image_type) in UNRENDERABLE_IMAGE_TYPES:
+    if has_image and sh.image_data.image_bytes and int(sh.image_data.image_type) in UNRENDERABLE_IMAGE_TYPES \
+            and not (_LINK_LOCAL_IMAGES.get() and is_local_image(sh)):
         has_image = False  # TODO: rasterize metafiles (FOSS reader skips OLE previews entirely)
     # The text box story: its paragraphs and tables in document order (block containers - SDT, CustomXml - are
     # unwrapped, as in the body). LDM ``text_box["paragraphs"]`` is that ordered block list, as ``FossBody.children``
@@ -923,8 +937,10 @@ def compatibility_options(co) -> "ldm.FossCompatibilityOptions":
     return out
 
 
-def to_ldm(doc, math_as_text: bool = False, writer: Writer | None = None) -> "ldm.FossDocument":
-    """Project a port Document onto LDM; ``writer``: leave out the fields it never reads (ldm_fields).
+def to_ldm(doc, math_as_text: bool = False, writer: Writer | None = None,
+           link_local_images: bool = False) -> "ldm.FossDocument":
+    """Project a port Document onto LDM; ``writer``: leave out the fields it never reads (ldm_fields);
+    ``link_local_images``: only the address of a picture a Markdown source names by a relative path.
 
     The port's formatting lookups are cached for this one conversion (``aspose.words_foss._conversion_cache``); the
     model must not change while it is read, so list labels are updated before.
@@ -936,9 +952,11 @@ def to_ldm(doc, math_as_text: bool = False, writer: Writer | None = None) -> "ld
             s.ensure_minimum()
     names: set[str] = set()
     writer_token = _WRITER.set(writer)
+    link_token = _LINK_LOCAL_IMAGES.set(link_local_images)
     try:
         return _to_ldm(doc, math_as_text, names)
     finally:
+        _LINK_LOCAL_IMAGES.reset(link_token)
         _WRITER.reset(writer_token)
 
 

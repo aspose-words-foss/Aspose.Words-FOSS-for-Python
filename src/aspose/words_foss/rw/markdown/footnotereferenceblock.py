@@ -104,7 +104,7 @@ class FootnoteReferenceBlock(ContainerBlock):
     def write(self, context: MarkdownReaderContext) -> None:
         # If there is no an appropriate FootnoteDefinition, then write it as just a simple inline text.
         definition_block = self.definition_block
-        if definition_block is None:
+        if definition_block is None or context._MarkdownReaderContext__footnote is not None:
             context.builder.write(self.text)
         else:
             context.open(self)

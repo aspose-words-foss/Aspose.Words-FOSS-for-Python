@@ -3,6 +3,7 @@ from typing import Iterator, overload
 
 from aspose.words_foss.rw.markdown.block import Block
 from aspose.words_foss.rw.markdown.blocktype import BlockType
+from aspose.words_foss import _fast_blocks
 from typing import TYPE_CHECKING
 from aspose.foundation._lazy_import import lazy as _lazy_import
 if TYPE_CHECKING:
@@ -17,10 +18,16 @@ class ContainerBlock(Block):
     def __init__(self) -> None:
         super().__init__()
         self.__child_blocks: list[Block] = []
+        self._open_children = []
+        self._child_types = set()
 
     def add(self, block: Block) -> Block:
+        block._place = len(self.__child_blocks)
         self.__child_blocks.append(block)
+        self._child_types.add(block.type_)
         block.parent = self
+        if block._Block__is_opened or block._open_children:
+            _fast_blocks.opened(block)
         return block
 
     def close_children(self) -> None:
@@ -30,12 +37,11 @@ class ContainerBlock(Block):
             last_opened_child_block = self.get_deepest_opened_child_block()
 
     def close_children_non_inclusive(self, *typesToExclude: BlockType) -> None:
-        for child_block in self.__child_blocks:
-            if isinstance(child_block, ContainerBlock):
-                child_block.close_children_non_inclusive(*typesToExclude)
-
-            if not child_block.has_type(*typesToExclude):
-                child_block.close()
+        for block in tuple(self._open_children):
+            if block._open_children:
+                block.close_children_non_inclusive(*typesToExclude)
+            if block.type_ not in typesToExclude:
+                block.close()
 
     @property
     def count(self) -> int:
@@ -47,24 +53,14 @@ class ContainerBlock(Block):
     def get_deepest_opened_child_block(self, *types: BlockType) -> Block: ...
     def get_deepest_opened_child_block(self, *types: BlockType) -> Block:
         # Zero or one type: the single-type overload of C#, where Document matches any type.
-        # Two or more types: the params overload, which matches by HasType.
-        single = len(types) <= 1
-        type_ = types[0] if len(types) == 1 else BlockType.Document
-        for child_block in reversed(self.__child_blocks):
-            if isinstance(child_block, ContainerBlock):
-                # The child block is a container, so first try to search inside it.
-                last_opened_in_container = child_block.get_deepest_opened_child_block(*types)
-                if last_opened_in_container is not None:
-                    return last_opened_in_container
-
-            if single:
-                matches = child_block.type_ == type_ or type_ == BlockType.Document
-            else:
-                matches = child_block.has_type(*types)
-
-            if matches and child_block.is_opened:
-                return child_block
-
+        any_type = not types or (len(types) == 1 and types[0] == BlockType.Document)
+        for block in reversed(self._open_children):
+            if block._open_children:
+                found = block.get_deepest_opened_child_block(*types)
+                if found is not None:
+                    return found
+            if block._Block__is_opened and (any_type or block.type_ in types):
+                return block
         return None
 
     def get_enumerator(self) -> Iterator[Block]:
@@ -93,8 +89,10 @@ class ContainerBlock(Block):
             Block.remove(self)
             return
 
-        if block in self.__child_blocks:
-            self.__child_blocks.remove(block)
+        if block.parent is self:
+            if block._Block__is_opened or block._open_children:
+                _fast_blocks.closed(block)
+            del self.__child_blocks[block.index]
         block.parent = None
 
     @property

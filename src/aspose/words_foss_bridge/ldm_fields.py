@@ -34,7 +34,7 @@ UNREAD: dict[Writer, dict[str, tuple[str, ...]]] = {
                                 "add_space_between_far_east_and_digit", "auto_adjust_right_indent",
                                 "baseline_alignment", "lines_to_drop"),
         "FossShading": ("foreground_pattern_color",),
-        "FossShape": ("alternative_text", "behind_text", "allow_overlap", "is_layout_in_cell"),
+        "FossShape": ("behind_text", "allow_overlap", "is_layout_in_cell"),
         "FossStyle": ("next_paragraph_style_name", "priority", "semi_hidden", "unhide_when_used", "locked"),
     },
     Writer.MD: {

@@ -53,7 +53,9 @@ def _is_letter_unit(c: str) -> bool:
 
 
 def ascii_lower_case(c: str) -> str:
-    return chr(ord(c) - ord('A') + ord('a')) if is_ascii_upper_case(c) else c
+    if c.isascii():
+        return c.lower()
+    return "".join(ch.lower() if is_ascii_upper_case(ch) else ch for ch in c)
 
 
 def compare_string_sort(a: str, b: str) -> int:

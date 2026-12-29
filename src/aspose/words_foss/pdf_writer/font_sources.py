@@ -654,8 +654,9 @@ class FontChoice:
     synthetic_italic: bool
     substituted: bool  # not the requested family
     reason: str  # "exact" / "table" / "class" / "default" / "fallback" / "not installed"
-    # Per-character fallback: the font the document requests for the characters' slot (font_fallback.slot_font),
-    # written to the PDF instead of the face's own name; "" when the run names none.
+    # Per-character fallback: the font the document requests for the characters' slot (font_fallback.slot_font,
+    # or for East Asian characters font_fallback.cjk_pdf_name) written to the PDF instead of the face's own name;
+    # "" when the run names none.
     pdf_name: str = ""
 
     def __deepcopy__(self, memo: dict) -> "FontChoice":
@@ -702,7 +703,9 @@ class FontChoice:
         The same holds for per-character fallback faces (reason "fallback": characters the run's font does not
         have, e.g. Arabic in an Arial clone without Arabic, CJK in a Calibri run): the PDF names the run's font for
         the characters' slot (w:rFonts eastAsia / cs / ascii, :attr:`pdf_name`), and the fallback face found here
-        only gives the widths. Only when the run names no font for that slot (or a symbol font) the face keeps its
+        only gives the widths. East Asian characters whose slot font cannot have them (Times New Roman) name a
+        usual font of their collection instead (font_fallback.cjk_pdf_name): a viewer that finds the slot font would
+        draw nothing. Only when the run names no font for that slot (or a symbol font) the face keeps its
         own name, so the viewer looks for a font that has those glyphs."""
         base = "".join(ch for ch in self.pdf_family_name if not ch.isspace()) or self.face.ps_name
         suffix = {"B": ",Bold", "I": ",Italic", "BI": ",BoldItalic"}.get(self.style, "")

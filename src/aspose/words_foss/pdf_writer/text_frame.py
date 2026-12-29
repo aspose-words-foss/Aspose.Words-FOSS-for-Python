@@ -17,7 +17,7 @@ from typing import Optional
 from fpdf import FPDF
 
 from aspose.words_foss import light_document_model as ldm
-from aspose.words_foss._visible_runs import visible_runs
+from aspose.words_foss.pdf_writer.linked_pictures import visible_runs
 from aspose.words_foss.model.enums import FossHeightRule
 from aspose.words_foss.model.wrap_type import FossWrapType
 from aspose.words_foss.pdf_writer._context import PDFWriterContext
@@ -165,7 +165,7 @@ def render_text_frame(writer: PDFWriterContext, pdf: FPDF, paras: list[ldm.FossP
     try:
         pdf.set_xy(x, y)
         if ff.height_rule == FossHeightRule.EXACTLY:
-            with pdf.rect_clip(x, y, width, height):
+            with pdf.local_context(), pdf.rect_clip(x, y, width, height):  # why: Q undoes the font set inside
                 for para in paras:
                     renderer.render_paragraph(pdf, para)
         else:

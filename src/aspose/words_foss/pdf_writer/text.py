@@ -2,15 +2,19 @@
 
 
 import re
+import unicodedata
 from itertools import groupby
 from typing import Optional, Tuple
 
+from fpdf import FPDF
+
 from aspose.words_foss import light_document_model as ldm
-from aspose.words_foss._visible_runs import visible_runs
 from aspose.words_foss.model.enums import FossStyleIdentifier
 from aspose.words_foss.pdf_writer.complex_text import shape_text
-from aspose.words_foss.pdf_writer.constants import FPDF_ALIGN, INLINE_LINK_RE, SMALL_CAPS_SCALE
+from aspose.words_foss.pdf_writer.constants import FIT_EPS_MM, FPDF_ALIGN, INLINE_LINK_RE, SMALL_CAPS_SCALE
 from aspose.words_foss.pdf_writer.color import parse_color
+from aspose.words_foss.pdf_writer.font_fallback import _SCRIPT_RANGES, CJK_SCRIPTS, script_of
+from aspose.words_foss.pdf_writer.linked_pictures import visible_runs
 from aspose.words_foss.pdf_writer.font_sources import normalized_font_name, real_fonts_available
 
 # Built-in PDF fonts are latin-1 only; transliterate common typographic
@@ -221,6 +225,57 @@ def plain_text(para: ldm.FossParagraph) -> str:
 # "left" / "right" as the paragraph's start / end edge (ISO/IEC 29500-1 17.3.1.13 ST_Jc start / end), so
 # in a right-to-left paragraph "left" is the right side and "right" the left side.
 _RTL_ALIGN = {"L": "R", "R": "L"}
+
+
+# Scripts whose words break between characters. why: not Hangul, Word breaks it at spaces (``w:wordWrap`` default).
+_EAST_ASIAN = CJK_SCRIPTS - {"hangul"}
+_FIRST_EAST_ASIAN = chr(min(start for start, _, script in _SCRIPT_RANGES if script in _EAST_ASIAN))
+_NO_LINE_END = frozenset({"Ps", "Pi", "Sc"})  # opening brackets and quotes, currency signs
+_NO_LINE_START = frozenset({"Pe", "Pf", "Po", "Lm", "Sk", "Mn", "Mc"})  # closing punctuation, iteration and voice marks
+
+
+def has_east_asian(text: str) -> bool:
+    """Whether *text* may have East Asian characters."""
+    return max(text, default="") >= _FIRST_EAST_ASIAN
+
+
+def _may_break(a: str, b: str) -> bool:
+    """Whether a line may end between *a* and *b* with no space there: next to an East Asian character."""
+    if max(a, b) < _FIRST_EAST_ASIAN or not _EAST_ASIAN & {script_of(ord(a)), script_of(ord(b))}:
+        return False
+    # why: the long vowel mark may start a line at Word's default strictness
+    return unicodedata.category(a) not in _NO_LINE_END and (b in "\u30fc\uff70" or unicodedata.category(b) not in _NO_LINE_START)
+
+
+def word_line_ends(
+    word: str, widths: list[float], room: float, line_w: float, movable: bool, east_asian: bool = True
+) -> list[int]:
+    """Where the lines of *word* (character *widths*) end in *room*, then *line_w* mm: between East Asian
+    characters, else inside; first at 0 when the word is *movable* to the next line as a whole."""
+    ends: list[int] = []
+    start = cut = 0
+    used = 0.0
+    for i, width in enumerate(widths):
+        if east_asian and i > start and _may_break(word[i - 1], word[i]):
+            cut = i
+        while used + width > room + FIT_EPS_MM:
+            if cut <= start and not movable:
+                if i == start:  # why: a line has at least one character
+                    break
+                cut = i
+            ends.append(cut)
+            start, room, movable = cut, line_w, False
+            used = sum(widths[start:i])
+        used += width
+    return ends
+
+
+def write_text(pdf: FPDF, h: float, text: str) -> None:
+    """``pdf.write``, or one unwrapped cell when the lines have no room for a character (fpdf2 raises)."""
+    if max(map(pdf.get_string_width, set(text)), default=0.0) > pdf.w - pdf.l_margin - pdf.r_margin:
+        pdf.cell(w=pdf.get_string_width(text), h=h, text=text)
+    else:
+        pdf.write(h=h, text=text)
 
 
 def paragraph_align(pf: ldm.FossParagraphFormat) -> str:

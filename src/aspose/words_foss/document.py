@@ -439,15 +439,15 @@ class FossDocument:
             encoding = options.encoding
 
         writer = LdmMarkdownWriter(conversion_opts)
-        markdown = writer.write(doc, output_path=output_path)
+        # why: encoded before any file is opened, a failure must not damage the existing ones;
+        # bytes also keep ``paragraph_break`` as it is on Windows.
+        data = writer.write(doc, output_path=output_path).encode(encoding)
 
+        for path, image in writer.image_files.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(image)
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        # ``newline=""`` disables Python's universal-newline translation
-        # so a caller's choice of ``paragraph_break`` ("\r\n", "\n",
-        # ...) round-trips verbatim instead of being doubled into
-        # "\r\r\n" on Windows (where text mode would otherwise rewrite
-        # every ``\n`` to ``\r\n``).
-        output_path.write_text(markdown, encoding=encoding, newline="")
+        output_path.write_bytes(data)
 
     def _save_as_text(self, output_path: Path, doc: ldm.FossDocument) -> None:
         """Extract plain text from the LDM and save."""

@@ -1,4 +1,6 @@
 """Aspose.Words FOSS for Python: the API of Aspose.Words for Python via .NET under the name ``aspose.words_foss``."""
+__version__ = "26.12.0"  # why: a frozen application has no package metadata; integrate_port checks it against pyproject.toml
+
 try:
     import skia as _skia  # noqa: F401
 except ImportError as _e:  # why: say what to install instead of failing on the first Document(...)

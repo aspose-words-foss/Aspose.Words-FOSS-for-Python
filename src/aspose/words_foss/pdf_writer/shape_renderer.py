@@ -24,6 +24,7 @@ from aspose.words_foss.pdf_writer.constants import (
 )
 from aspose.words_foss.pdf_writer._context import PDFWriterContext
 from aspose.words_foss.pdf_writer.font import natural_line_height_mm
+from aspose.words_foss.pdf_writer.linked_pictures import visible_runs
 from aspose.words_foss.foss_saving import PdfImageCompression
 
 try:
@@ -499,7 +500,14 @@ class ShapeRenderer:
                         v_offset /= 2.0
 
             pdf.set_xy(x + pad_l, y + pad_t + v_offset)
-            self.render_blocks(pdf, blocks)
+            # A box narrower than a character: one character a line, clipped by the box, as in Word.
+            runs = [run for block in blocks if isinstance(block, ldm.FossParagraph) for run in visible_runs(block)]
+            narrow = h > 0 and writer._run_renderer.too_narrow(pdf, runs)
+            if narrow:
+                with pdf.local_context(), pdf.rect_clip(x, y, w, h):  # why: the clip's end takes back the font set inside
+                    self.render_blocks(pdf, blocks)
+            else:
+                self.render_blocks(pdf, blocks)
             pdf.set_auto_page_break(auto=prev_auto, margin=prev_bottom)
             pdf.set_margins(saved_margin_left, saved_margin_top, saved_margin_right)
             writer._page_margin_left = saved_margin_left

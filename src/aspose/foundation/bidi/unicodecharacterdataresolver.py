@@ -101,7 +101,10 @@ def get_bidi_character_type(c: str) -> BidiCharacterType:
 
 
 def get_char_data_item(c: str, itemIndex: int) -> int:
-    stored_value = __char_data[ord(c)]
+    code = ord(c)
+    if code > 0xFFFF:
+        code = 0xD800 + ((code - 0x10000) >> 10)
+    stored_value = __char_data[code]
     if itemIndex == 0:
         return stored_value & __max_byte
     offset = itemIndex * 8

@@ -17,18 +17,21 @@ a chain that has it (as Word's font slots plus Aspose's
 4. any installed face that has the glyph (:meth:`FontIndex.face_with_char`).
 
 Nothing found: East Asian characters are still written in a CID font with a
-predefined Adobe CMap that names a usual CJK font (the viewer supplies it);
+predefined Adobe CMap that only names a font (the viewer supplies it);
 other characters stay in the run's font by glyph name (``pdf_fonts``).
 
 CJK text is written as ``/Type0`` fonts with a predefined UCS-2 CMap; the
 character collection (Adobe-GB1 / Japan1 / Korea1 / CNS1) is chosen per
 character: Hangul -> Korea1, kana -> Japan1, other CJK characters by the
-run's East Asian language, then by the text around them, then by the font
-(name, OS/2 code pages), Simplified Chinese last.
+run's East Asian language, then by the text around them, then by the run's
+font (name, OS/2 code pages), Simplified Chinese last.
 
 The face found only gives the layout: the PDF names the font the document
 requests for the character's slot (:attr:`Fallback.pdf_name`), and names the
-face itself only when the run has no font for that slot.
+face itself only when the run has no font for that slot.  East Asian
+characters are named after the slot font only when it can have them, else
+after a usual font of their collection (:func:`cjk_pdf_name`, as Word's font
+linking).
 
 This module only decides; ``pdf_fonts`` writes the fonts.
 """
@@ -47,6 +50,7 @@ from aspose.words_foss.pdf_writer.font_sources import (
     FontIndex,
     generic_class_of_name,
     is_symbol_font,
+    normalized_font_name,
 )
 
 # ---------------------------------------------------------------------------
@@ -128,15 +132,16 @@ class CidCollection:
     ordering: str  # Adobe-<ordering>
     cmap: str  # predefined Unicode (UCS-2) CMap
     supplement: int
-    default_serif: str  # font named when no CJK font is installed
+    default_serif: str  # font named when the document names none that can have the characters
     default_sans: str
 
 
+# why: the defaults are fonts of a plain Windows 11; MS Mincho, Batang, MingLiU are optional features there.
 COLLECTIONS: dict[str, CidCollection] = {
     "GB1": CidCollection("GB1", "UniGB-UCS2-H", 4, "SimSun", "Microsoft YaHei"),
-    "Japan1": CidCollection("Japan1", "UniJIS-UCS2-H", 4, "MS Mincho", "MS Gothic"),
-    "Korea1": CidCollection("Korea1", "UniKS-UCS2-H", 1, "Batang", "Malgun Gothic"),
-    "CNS1": CidCollection("CNS1", "UniCNS-UCS2-H", 3, "MingLiU", "Microsoft JhengHei"),
+    "Japan1": CidCollection("Japan1", "UniJIS-UCS2-H", 4, "MS Gothic", "MS Gothic"),
+    "Korea1": CidCollection("Korea1", "UniKS-UCS2-H", 1, "Malgun Gothic", "Malgun Gothic"),
+    "CNS1": CidCollection("CNS1", "UniCNS-UCS2-H", 3, "Microsoft JhengHei", "Microsoft JhengHei"),
 }
 
 # East Asian language (LCID) -> collection.
@@ -167,18 +172,24 @@ CJK_FAMILIES: dict[str, tuple[str, ...]] = {
                "apple sd gothic neo", "applegothic", "nanumgothic", "nanummyeongjo",
                "un dotum", "un batang"),
 }
+_CJK_NAMES = frozenset(n for names in CJK_FAMILIES.values() for n in names) | {"arial unicode ms"}
 _SERIF_CJK = ("song", "mincho", "ming", "batang", "myeongjo", "serif", "kai", "fangsong", "gungsuh")
+
+# Latin fonts whose names have a fragment of the table below.
+_LATIN_GOTHIC = ("century gothic", "franklin gothic", "copperplate gothic", "letter gothic", "showcard gothic",
+                 "news gothic", "trade gothic")
 
 # Name fragments that tell a font's collection.
 _NAME_ORDERING: tuple[tuple[tuple[str, ...], str], ...] = (
-    (("malgun", "batang", "gulim", "dotum", "gungsuh", "nanum", " kr", "-kr", " k ", "korea",
+    (("malgun", "batang", "gulim", "dotum", "gungsuh", "nanum", " kr ", "-kr", " k ", "korea",
       "apple sd gothic", "applegothic", "un dotum", "un batang"), "Korea1"),
-    (("mingliu", "jhenghei", " tc", "-tc", " hk", "-hk", " tw", "-tw", "dfkai", "heiti tc",
+    (("mingliu", "jhenghei", " tc ", "-tc", " hk ", "-hk", " tw ", "-tw", "dfkai", "heiti tc",
       "pingfang tc", "pingfang hk"), "CNS1"),
-    (("mincho", "gothic", "meiryo", " jp", "-jp", "hiragino", "ipa", "takao", "osaka", "yu ",
+    (("mincho", "gothic", "meiryo", " jp ", "-jp", "hiragino", "ipa", "takao", "osaka", "yu ",
       "ms ui"), "Japan1"),
-    (("simsun", "simhei", "yahei", "dengxian", "kaiti", "fangsong", " sc", "-sc", " cn", "-cn",
-      "song", "hei", "wenquanyi", "droid sans fallback", "pingfang sc"), "GB1"),
+    (("simsun", "simhei", "yahei", "dengxian", "kaiti", "fangsong", " sc ", "-sc", " cn ", "-cn",
+      "song", "hei", "wenquanyi", "droid sans fallback", "pingfang sc", "lisu", "youyuan", "fzshuti", "fzyaoti",
+      "stxingkai", "stxinwei", "stliti", "stcaiyun", "sthupo"), "GB1"),
 )
 
 
@@ -187,11 +198,19 @@ def ordering_of_lang(lcid: int) -> Optional[str]:
 
 
 def ordering_of_name(name: str) -> Optional[str]:
-    n = " " + " ".join((name or "").lower().split()) + " "
+    n = " ".join((name or "").lower().split()) + " "
+    if any(t in n for t in _LATIN_GOTHIC):
+        return None
     for triggers, ordering in _NAME_ORDERING:
         if any(t in n for t in triggers):
             return ordering
     return None
+
+
+def is_cjk_name(name: str) -> bool:
+    """The name alone tells an East Asian font: a known one, or a name in an East Asian script."""
+    return (normalized_font_name(name) in _CJK_NAMES or ordering_of_name(name) is not None
+            or any(script_of(ord(ch)) in CJK_SCRIPTS for ch in name))
 
 
 def ordering_of_face(face: Optional[FaceInfo]) -> Optional[str]:
@@ -264,18 +283,26 @@ def cid_ordering(cp: int, hints: ScriptHints, face: Optional[FaceInfo], context:
         return found
     if script == "bopomofo":
         return "CNS1"
-    return ordering_of_name(hints.far_east) or ordering_of_face(face) or "GB1"
+    name = slot_font(script, hints) or hints.name
+    # why: a face found by fallback tells about this machine, not about the text.
+    own = face is not None and normalized_font_name(name) in face.aliases
+    return ordering_of_name(name) or (ordering_of_face(face) if own else None) or "GB1"
 
 
-def virtual_cjk_name(ordering: str, slot: str, generic: str) -> str:
-    """Font named for CJK characters no installed font has: the run's East
-    Asian font *slot* (:func:`slot_font`) when the document gives one - the
-    viewer looks it up, whatever collection the characters need - else a
-    usual font of the collection."""
-    if slot:
-        return slot
+def cjk_pdf_name(index: FontIndex, cp: int, hints: ScriptHints, face: Optional[FaceInfo], ordering: str) -> str:
+    """Font the PDF names for an East Asian character: the run's font when it can have the character (installed
+    and has it, or not installed and has an East Asian name), else a usual font of the collection - *face*, the one
+    found here, when it is such a font."""
+    name = slot_font(script_of(cp), hints) or hints.name
+    installed = index.family_faces(name)
+    if any(f.has_char(cp) for f in installed) if installed else is_cjk_name(name):
+        return name
+    # why: an unknown font without the glyph shows nothing, while a usual CJK font is there or is substituted.
     coll = COLLECTIONS[ordering]
-    return coll.default_serif if generic == "serif" else coll.default_sans
+    for usual in (coll.default_serif, coll.default_sans):
+        if face is not None and normalized_font_name(usual) in face.aliases:
+            return usual
+    return coll.default_serif if generic_class_of_name(name) == "serif" else coll.default_sans
 
 
 # ---------------------------------------------------------------------------
@@ -373,8 +400,8 @@ class Fallback:
     script: str
     slot_missing: str = ""  # the run's slot font (eastAsia / cs) that is not installed
     # The font the PDF names for the character: the run's font for its slot (slot_font), "" when the document
-    # names none - then the face found here is named. The face only gives the layout (/Widths); the viewer draws
-    # with the named font or its own substitute (see FontChoice.base_font).
+    # names none - then the face found here is named; East Asian characters: cjk_pdf_name. The face only gives the
+    # layout (/Widths); the viewer draws with the named font or its own substitute (see FontChoice.base_font).
     pdf_name: str = ""
 
 

@@ -230,9 +230,8 @@ class FileSystem:
     def read_stream(self, sectStart: int, streamLength: int, lengthToRead: int, isForceFat: bool) -> MemoryStream:
         length_to_read = min(streamLength, lengthToRead)
 
-        # SPEED Specify length to reduce the number of memory allocations.
-        dst_stream = MemoryStream(length_to_read)
-        dst_stream.set_length(length_to_read)
+        # A negative length is refused here, as before.
+        dst_stream = MemoryStream(min(length_to_read, 0))
 
         # Select main or mini fat structures.
         is_fat = isForceFat or self.__header.is_big_enough_for_fat(streamLength)
@@ -249,15 +248,15 @@ class FileSystem:
             # RK Resiliency. Reading from mini stream is requested, but mini fat or mini stream is
             # missing, therefore return without reading.
             if self.__header.mini_fat_length == 0 or self.__mini_stream is None:
-                dst_stream.set_length(0)
                 return dst_stream
 
         fat = self.__fat if is_fat else self.__mini_fat
         src_stream = self.__file_system_stream if is_fat else self.__mini_stream
         sector_size = sector.SectorSize if is_fat else sector.MiniSectorSize
 
-        # Maintain dstPos to know where to write in the destination memory stream.
-        dst_pos = 0
+        # why: the claimed length only ends the reading; memory grows with the sectors of the chain.
+        data = bytearray()
+        sectors_read = 0
 
         # Maintain srcPos to avoid unnecessary seeks when sectors are continuous to speed up reading.
         src_pos = src_stream.tell()
@@ -276,15 +275,21 @@ class FileSystem:
                 src_stream.seek(new_src_pos)
                 src_pos = new_src_pos
 
-            bytes_remaining = length_to_read - dst_pos
+            bytes_remaining = length_to_read - len(data)
 
             # Normally this is not needed because loop terminated at the end of chain marker.
             # However I've seen an invalid document that has no end marker.
             if bytes_remaining == 0:
                 break
 
+            # why: a chain longer than its table is a cycle and would repeat the same sectors up to the claimed length.
+            if sectors_read > fat.count:
+                break
+            sectors_read += 1
+
             bytes_to_read = min(sector_size, bytes_remaining)
-            bytes_read = streams.read(src_stream, dst_stream.get_buffer(), dst_pos, bytes_to_read)
+            sector_data = bytearray(bytes_to_read)
+            bytes_read = streams.read(src_stream, sector_data, 0, bytes_to_read)
 
             # This should not happen, but this does happen.
             # For example in defect 1049 there are 511 bytes instead of 512 at the end of the file.
@@ -294,7 +299,7 @@ class FileSystem:
             # WORDSNET-1049 penning document in Aspose.Words fails with 'Object reference not set to an instance of an object.' exception.
             # Used to add number of bytes read, but should add number of bytes that we intended to read.
             # The file was shorter by 1 byte than expected.
-            dst_pos += bytes_to_read
+            data += sector_data
             src_pos += bytes_to_read
 
             # WORDSNET-16071 attached document with corrupted stream throws exception in AW.
@@ -305,6 +310,10 @@ class FileSystem:
 
             sect = fat[sect]
 
+        # The capacity is the exact length: callers take the whole buffer.
+        dst_stream.capacity = len(data)
+        dst_stream.write(data)
+        dst_stream.position = 0
         return dst_stream
 
     @property

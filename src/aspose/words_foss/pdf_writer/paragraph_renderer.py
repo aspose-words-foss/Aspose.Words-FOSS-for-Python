@@ -13,7 +13,8 @@ from typing import Iterator, Optional
 from fpdf import FPDF
 
 from aspose.words_foss import light_document_model as ldm
-from aspose.words_foss._visible_runs import is_horizontal_rule_shape, shows_text, visible_runs
+from aspose.words_foss._visible_runs import is_horizontal_rule_shape, shows_text
+from aspose.words_foss.pdf_writer.linked_pictures import visible_runs, with_picture_text
 from aspose.words_foss.model.wrap_type import FossWrapType
 from aspose.words_foss.pdf_writer.constants import (
     DEFAULT_FONT_NAME,
@@ -67,6 +68,7 @@ from aspose.words_foss.pdf_writer.text import (
     safe_text,
     symbol_font_text,
     trailing_flow_break,
+    write_text,
 )
 from aspose.words_foss.pdf_writer.complex_text import needs_bidi, shape_text
 from aspose.words_foss.pdf_writer.pdf_fonts import bidi_lines, set_line_box, shared_baseline
@@ -338,6 +340,12 @@ class ParagraphRenderer:
         style = doc.find_style(pf.style_name) if doc is not None and pf.style_name else None
         return style.style_identifier if style is not None else pf.style_identifier
 
+    def measured_runs(self, para: ldm.FossParagraph) -> list[ldm.FossRun]:
+        """Visible runs of *para* to measure: the text of a linked picture with the font it is drawn in."""
+        text_para = with_picture_text(para)
+        runs = visible_runs(text_para)
+        return runs if text_para is para else self._inherit_style_font(para.paragraph_format, runs)
+
     def _inherit_style_font(
         self, pf: ldm.FossParagraphFormat, runs: list[ldm.FossRun]
     ) -> list[ldm.FossRun]:
@@ -559,6 +567,8 @@ class ParagraphRenderer:
         wrapped shapes are placed relative to it (see ShapeRenderer).
         """
         w = self._writer
+        para = with_picture_text(para)
+        pdf.set_x(w._page_margin_left)  # why: the shapes are drawn from the cursor
 
         # Draw floating (wrapNone) images at their anchor coordinates
         w._shape_renderer.render_floating_images(pdf, para)
@@ -653,6 +663,11 @@ class ParagraphRenderer:
                 self._emit_heading_outline(pdf, text.strip(), level)
             with w._tag(pdf, f"/H{level}", title=text.strip()):
                 heading_color = get_dominant_color(runs)
+                narrow = w._run_renderer.too_narrow(pdf, runs)
+                if narrow:
+                    w._run_renderer.render_formatted_runs(
+                        pdf, runs, align=align, line_h_override=line_h, pf=pf, flow_breaks=flow_breaks,
+                    )
                 if runs:
                     apply_run_font(pdf, runs[0].font, default_size=size)
                 else:
@@ -665,11 +680,11 @@ class ParagraphRenderer:
                         shared_baseline(pdf):
                     set_line_box(pdf, self.line_box_mm(size, pf, get_dominant_font_name(runs)))
                     # (odd parts: the breaks between the lines)
-                    for k, part in enumerate(FLOW_BREAKS_RE.split(text) if flow_breaks else [text]):
+                    for k, part in enumerate([] if narrow else FLOW_BREAKS_RE.split(text) if flow_breaks else [text]):
                         if k % 2:
                             w.manual_break(pdf, part)
                         else:
-                            pdf.multi_cell(w=0, h=line_h, text=safe_text(part), align=align)
+                            pdf.multi_cell(w=0, h=line_h, text=safe_text(part), align=align, new_x="LMARGIN")
             self._apply_space_after(pdf, pf)
             reset_font(pdf)
             return
@@ -736,7 +751,7 @@ class ParagraphRenderer:
                         label_x -= label_w / 2 if lvl.alignment == ListLevelAlignment.CENTER else label_w
                     pdf.set_x(w._page_margin_left + max(0.0, label_x))
                     if glyphs:
-                        pdf.write(h=line_h, text=glyphs)
+                        write_text(pdf, line_h, glyphs)
                         set_font_named(pdf, label_family, style=label_style, size=effective_fs)
                         # Trailing character: a tab to the next stop (the
                         # hanging indent counts as one), a space, or nothing.

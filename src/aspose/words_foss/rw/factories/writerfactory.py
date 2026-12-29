@@ -47,7 +47,7 @@ def create_office_math_to_shape_converter(doc: Document, saveOptions: SaveOption
         return NullOfficeMathToShapeConverter(doc)
 
     if save_format in (SaveFormat.Doc, SaveFormat.WordML, SaveFormat.Rtf):
-        raise NotSupportedException("FOSS")
+        raise NotSupportedException(f"FOSS: saving to the {save_format.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
 
     if save_format in (
         SaveFormat.Bmp,
@@ -132,7 +132,7 @@ def create_writer(fileFormat: SaveFormat) -> IDocumentWriter:
         SaveFormat.Xlsx,
         SaveFormat.Docling,
     ):
-        raise NotSupportedException("FOSS")
+        raise NotSupportedException(f"FOSS: saving to the {fileFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
 
     if fileFormat in (
         SaveFormat.Docx,

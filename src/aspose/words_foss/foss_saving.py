@@ -386,7 +386,7 @@ class FossMarkdownSaveOptions:
     def __init__(self):
         self.table_content_alignment = FossTableContentAlignment.AUTO
         self.list_export_mode = FossMarkdownListExportMode.MARKDOWN_SYNTAX
-        # Only takes effect when images_folder is set; otherwise base64 is always used.
+        # Without images_folder images are embedded anyway, but a local image of a Markdown source stays a link.
         self.export_images_as_base64: bool = False
         self.images_folder: str = ""
         self.images_folder_alias: str = ""

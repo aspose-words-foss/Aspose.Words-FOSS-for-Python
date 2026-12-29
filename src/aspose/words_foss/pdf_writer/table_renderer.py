@@ -1,14 +1,18 @@
 """Table rendering for the PDF writer."""
 
 
+from bisect import bisect_right
 from contextlib import contextmanager
+from dataclasses import dataclass, replace
+from itertools import accumulate
 from typing import Optional
 
 from fpdf import FPDF
 from fpdf.errors import FPDFException
 
 from aspose.words_foss import light_document_model as ldm
-from aspose.words_foss._visible_runs import cell_blocks, visible_runs
+from aspose.words_foss._visible_runs import cell_blocks
+from aspose.words_foss._visible_runs import visible_runs as text_runs
 from aspose.words_foss.model.enums import FossLineSpacingRule, FossLineStyle, FossParagraphAlignment
 from aspose.words_foss.model.enums.table import FossCellVerticalAlignment, FossPreferredWidthType
 from aspose.words_foss.pdf_writer.color import parse_color, set_text_color
@@ -20,13 +24,26 @@ from aspose.words_foss.pdf_writer.constants import (
     PT_TO_MM,
     WORD_LINE_SPACING_DIVISOR,
 )
-from aspose.words_foss.pdf_writer.font import apply_run_font, natural_line_height_mm, reset_font
+from aspose.words_foss.pdf_writer.font import (
+    apply_run_font,
+    natural_line_height_mm,
+    reset_font,
+    run_text_font_name,
+)
 from aspose.words_foss.pdf_writer.font_sources import real_fonts_available
 from aspose.words_foss.pdf_writer._context import PDFWriterContext
+from aspose.words_foss.pdf_writer.linked_pictures import visible_runs
 from aspose.words_foss.pdf_writer.paragraph_renderer import paragraph_gap_pt
 from aspose.words_foss.pdf_writer.complex_text import needs_bidi
 from aspose.words_foss.pdf_writer.pdf_fonts import bidi_lines, set_line_box, shared_baseline
-from aspose.words_foss.pdf_writer.text import cell_text, paragraph_align, safe_text
+from aspose.words_foss.pdf_writer.text import (
+    cell_text,
+    get_dominant_font_name,
+    get_dominant_font_size,
+    paragraph_align,
+    safe_text,
+    story_breaks,
+)
 
 # Border slot indices in the LDM `borders` list, matching the canonical
 # BorderType layout shared with the DOCX writer:
@@ -57,6 +74,22 @@ def _has_image(para: ldm.FossParagraph) -> bool:
 def _is_text_paragraph(item) -> bool:
     """A cell paragraph drawn as cell text (not a nested table, not a paragraph with images)."""
     return isinstance(item, ldm.FossParagraph) and not _has_image(item)
+
+
+def _look(font: ldm.FossFont) -> tuple:
+    """What ``apply_run_font`` draws *font* with."""
+    return (run_text_font_name(font), font.size, bool(font.bold), bool(font.italic), bool(font.underline),
+            parse_color(font.color) or (0, 0, 0))
+
+
+@dataclass(frozen=True)
+class _RunText:
+    """The text of a cell paragraph drawn run by run: its lines *start* to *stop*."""
+
+    runs: list[ldm.FossRun]
+    pf: ldm.FossParagraphFormat
+    start: int = 0
+    stop: Optional[int] = None
 
 
 def is_floating(table: ldm.FossTable) -> bool:
@@ -108,7 +141,8 @@ class TableRenderer:
         )
 
         # Table horizontal position: the cell grid's left edge.
-        table_x = pdf.get_x() + offset
+        # why: not the cursor's x, which a paragraph may leave at its indent or its right end
+        table_x = w._page_margin_left + offset
         free_space = usable_w - _grid_width(row_widths)
         if free_space > 0:
             if table.alignment == FossParagraphAlignment.CENTER:
@@ -408,7 +442,8 @@ class TableRenderer:
         # (a one-line justified paragraph is just left-aligned).
         first_align = next((b[1] for b in blocks if isinstance(b, tuple) and b[0]), "L")
         first_align = "L" if first_align == "J" else first_align
-        line_h = self._cell_line_h(cell)
+        segments = self._one_line_segments(pdf, cell)
+        line_h = self._one_line_h(cell, segments)
 
         with w._tag(pdf, "/TD"):
             first_font = self._get_cell_first_font(cell)
@@ -420,17 +455,22 @@ class TableRenderer:
             if cf.orientation in _VERTICAL_ORIENTATIONS:
                 self._render_rotated_cell(
                     pdf, text, cell_x, row_y, cw, row_height,
-                    pad_left, pad_top, line_h, cf.orientation,
+                    pad_left, pad_top, line_h, cf.orientation, segments,
                 )
             elif not cf.wrap_text:
-                with pdf.rect_clip(cell_x, row_y, cw, row_height):
+                with pdf.local_context(), pdf.rect_clip(cell_x, row_y, cw, row_height):  # why: Q undoes the font set inside
                     pdf.set_xy(cell_x + pad_left, row_y + pad_top)
-                    pdf.cell(
-                        w=cw - 2 * pad_left,
-                        h=line_h,
-                        text=text,
-                        align=first_align,
-                    )
+                    if segments:
+                        free = cw - 2 * pad_left - sum(s[2] for s in segments)
+                        shift = {"C": free / 2, "R": free}.get(first_align, 0.0)
+                        w._run_renderer.draw_cell_segments(pdf, segments, line_h, cell_x + pad_left + shift)
+                    else:
+                        pdf.cell(
+                            w=cw - 2 * pad_left,
+                            h=line_h,
+                            text=text,
+                            align=first_align,
+                        )
             else:
                 pad_right = self._pad_right_mm(cf, pad_left)
                 usable_w = cw - pad_left - pad_right
@@ -468,6 +508,13 @@ class TableRenderer:
                             if not block:
                                 y += para_h + after
                                 continue
+                            if isinstance(block, _RunText):
+                                y = self._draw_run_text(pdf, cell, block, cell_x, y, cw, align, para_h) + after
+                                if first_font:  # back to the cell font
+                                    apply_run_font(pdf, first_font)
+                                else:
+                                    reset_font(pdf)
+                                continue
                             pdf.set_xy(cell_x, y)
                             link = ""
                             if link_run is not None:
@@ -491,7 +538,7 @@ class TableRenderer:
                                 else:
                                     reset_font(pdf)
                     except FPDFException:
-                        with pdf.rect_clip(cell_x, row_y, cw, row_height):
+                        with pdf.local_context(), pdf.rect_clip(cell_x, row_y, cw, row_height):  # why: Q undoes the font set inside
                             pdf.set_xy(cell_x + pad_left, row_y + pad_top)
                             pdf.cell(
                                 w=usable_w, h=line_h, text=text,
@@ -702,9 +749,10 @@ class TableRenderer:
             cw = col_widths[i]
             cf = cell.cell_format
             pads_v = (cf.top_padding + cf.bottom_padding) * PT_TO_MM
-            line_h = self._cell_line_h(cell)
+            segments = self._one_line_segments(pdf, cell)
+            line_h = self._one_line_h(cell, segments)
             if cf.orientation in _VERTICAL_ORIENTATIONS:
-                text_w = self._measure_text_width(pdf, text, cell)
+                text_w = sum(s[2] for s in segments) if segments else self._measure_text_width(pdf, text, cell)
                 h = text_w + pads_v
                 max_h = max(max_h, h)
             elif not cf.wrap_text:
@@ -733,6 +781,9 @@ class TableRenderer:
                 h += self._flow_paragraph_height(cell, item, cw)
                 continue
             block, _, _, before, para_h, after, _, _, _ = item
+            if isinstance(block, _RunText):
+                h += before + sum(self._run_text_lines(pdf, cell, block, cw, para_h)[1]) + after
+                continue
             lines = self._wrap_line_count(pdf, block, cell, cw, pad_left) if block else 1
             h += before + lines * para_h + after
         return h
@@ -814,7 +865,13 @@ class TableRenderer:
 
     def _flow_paragraph_height(self, cell: ldm.FossCell, para: ldm.FossParagraph, cw: float) -> float:
         """Height (mm) of *para* (a cell paragraph with images) in the cell's text area, as in body text."""
-        return self._writer._estimate_paragraph_height(para, self._nested_area(cell, cw)[1], None)
+        w, width = self._writer, self._nested_area(cell, cw)[1]
+        saved_right = w._page_margin_right
+        w._page_margin_right = w._page_width - w._page_margin_left - width  # why: lines are counted between the margins
+        try:
+            return w._estimate_paragraph_height(para, width, None)
+        finally:
+            w._page_margin_right = saved_right
 
     def _draw_flow_paragraph(
         self, pdf: FPDF, cell: ldm.FossCell, para: ldm.FossParagraph,
@@ -916,6 +973,18 @@ class TableRenderer:
                     continue
                 return blocks[:k], blocks[k:]
             text, align, link, before, para_h, after, rtl, baseline, para = item
+            if isinstance(text, _RunText):
+                ends = list(accumulate(self._run_text_lines(pdf, cell, text, cw, para_h)[1]))
+                fit = bisect_right(ends, room - y - before + _EPS_MM)
+                if fit >= len(ends):
+                    y += before + ends[-1] + after
+                    continue
+                if fit == 0:
+                    return blocks[:k], blocks[k:]
+                cut = text.start + fit
+                head = (replace(text, stop=cut), align, link, before, para_h, 0.0, rtl, baseline, para)
+                tail = (replace(text, start=cut), align, link, 0.0, para_h, after, rtl, baseline, None)
+                return blocks[:k] + [head], [tail] + blocks[k + 1:]
             lines = self._wrap_lines(pdf, text, cell, cw, pad_left) if text else [("", "\n")]
             if lines is None:
                 return None
@@ -934,8 +1003,74 @@ class TableRenderer:
             return blocks[:k] + [head], [tail] + blocks[k + 1:]
         return blocks, []
 
-    @staticmethod
+    def _by_runs(self, cell: ldm.FossCell, para: ldm.FossParagraph) -> bool:
+        """Whether *para* is drawn run by run: its text looks unlike the cell font, or is struck or an index."""
+        lone = para._children[0] if len(para._children) == 1 == len(cell.children) else None
+        if isinstance(lone, ldm.FossRun):  # why: the usual cell, its one run is the cell font
+            font = lone.font
+            return bool((font.strike_through or font.superscript or font.subscript) and (lone.text or "").strip())
+        first = self._get_cell_first_font(cell)
+        look = None
+        for run in visible_runs(para):
+            font = run.font
+            if not (run.text or "").strip():
+                continue
+            if font.strike_through or font.superscript or font.subscript:
+                return True
+            if first is not None and font is not first:
+                look = look or _look(first)
+                if _look(font) != look:
+                    return True
+        return False
+
+    def _run_text_lines(
+        self, pdf: FPDF, cell: ldm.FossCell, text: _RunText, cw: float, para_h: float
+    ) -> tuple[list, list[float]]:
+        """The lines of *text* in *cell* (*cw* mm wide) and their heights (mm)."""
+        runs = self._writer._run_renderer
+        pad_left = self._pad_left_mm(cell.cell_format)
+        width = cw - pad_left - self._pad_right_mm(cell.cell_format, pad_left)
+        if width <= 0:  # no room for text: one line, see _wrap_line_count
+            return [[]], [para_h]
+        lines = runs.cell_lines(pdf, text.runs, width, bool(text.pf.bidi))[text.start:text.stop]
+        return lines, runs.cell_line_heights(lines, para_h, text.pf)
+
+    def _draw_run_text(
+        self, pdf: FPDF, cell: ldm.FossCell, text: _RunText, cell_x: float, y: float, cw: float,
+        align: str, para_h: float,
+    ) -> float:
+        """Draw *text* with its top at *y*; returns its bottom."""
+        lines, heights = self._run_text_lines(pdf, cell, text, cw, para_h)
+        pad_left = self._pad_left_mm(cell.cell_format)
+        saved = pdf.l_margin, pdf.r_margin
+        pdf.l_margin = cell_x + pad_left
+        pdf.r_margin = pdf.w - (cell_x + cw - self._pad_right_mm(cell.cell_format, pad_left))
+        pdf.set_xy(pdf.l_margin, y)
+        try:
+            self._writer._run_renderer.draw_cell_lines(pdf, lines, align, para_h, text.pf)
+        finally:
+            pdf.l_margin, pdf.r_margin = saved
+        return y + sum(heights)
+
+    def _one_line_segments(self, pdf: FPDF, cell: ldm.FossCell) -> list[tuple]:
+        """The segments of a rotated or unwrapped cell drawn run by run; empty: drawn in the cell font."""
+        cf = cell.cell_format
+        if cf.wrap_text and cf.orientation not in _VERTICAL_ORIENTATIONS or not any(self._by_runs(cell, p) for p in cell.paragraphs):
+            return []
+        runs: list[ldm.FossRun] = []
+        for para in cell.paragraphs:
+            line = [r for r in story_breaks(visible_runs(para), in_cell=True) if r.text]
+            if runs and line:
+                runs.append(runs[-1].model_copy(update={"text": "\n"}))  # as cell_text joins the paragraphs
+            runs += line
+        return self._writer._run_renderer.cell_segments(pdf, runs)
+
+    def _one_line_h(self, cell: ldm.FossCell, segments: list[tuple]) -> float:
+        """Line height (mm) of a rotated or unwrapped cell: the cell font's, or that of its tallest text."""
+        return max((natural_line_height_mm(s[3], s[0].font.name) for s in segments), default=self._cell_line_h(cell))
+
     def _render_rotated_cell(
+        self,
         pdf: FPDF,
         text: str,
         cell_x: float,
@@ -946,6 +1081,7 @@ class TableRenderer:
         pad_top: float,
         line_h: float,
         orientation: int,
+        segments: list[tuple],
     ) -> None:
         """Render text rotated 90/-90 degrees inside a cell."""
         angle = _ORIENTATION_TO_ANGLE.get(orientation, 90.0)
@@ -953,6 +1089,11 @@ class TableRenderer:
         cy = row_y + rh / 2
         text = safe_text(text)
         with pdf.rotation(angle, cx, cy):
+            if segments:
+                tw = sum(s[2] for s in segments)
+                pdf.set_y(cy - line_h / 2)
+                self._writer._run_renderer.draw_cell_segments(pdf, segments, line_h, cx - tw / 2)
+                return
             tw = pdf.get_string_width(text)
             pdf.set_xy(cx - tw / 2, cy - line_h / 2)
             pdf.cell(w=tw, h=line_h, text=text)
@@ -965,7 +1106,8 @@ class TableRenderer:
         paragraph still takes one line, as in Word. The paragraph (bookmarks, outline) is None for
         the rest of a split one.
 
-        Text is drawn in the cell's first font; a paragraph that is one hyperlink is drawn as a link
+        Text is drawn in the cell's first font, a paragraph it does not suit (``_by_runs``)
+        run by run (its text is a ``_RunText``); a paragraph that is one hyperlink is drawn as a link
         in its first run's colour and underline. Each paragraph has its own (style-resolved)
         alignment: ``multi_cell`` would justify. Spacing and line spacing are the resolved ones
         (table style included) and collapse between paragraphs as in body text
@@ -1010,6 +1152,11 @@ class TableRenderer:
             baseline = self._writer._paragraph_renderer.text_baseline_mm(
                 para_h, size, pf, font.name if font is not None else ""
             )
+            if line and self._by_runs(cell, para):
+                para_h = self._writer._paragraph_renderer.line_height_mm(
+                    get_dominant_font_size(runs) or DEFAULT_FONT_SIZE_PT, pf, get_dominant_font_name(runs)
+                )
+                line = _RunText(story_breaks(visible_runs(para), in_cell=True), pf)
             blocks.append((line, align, link_run, before * PT_TO_MM,
                            para_h, after * PT_TO_MM, bool(pf.bidi), baseline, para))
         return blocks or [("", "L", None, 0.0, self._cell_line_h(cell), 0.0, False, 0.0, None)]
@@ -1046,7 +1193,7 @@ class TableRenderer:
     def _get_cell_first_font(cell: ldm.FossCell) -> Optional[ldm.FossFont]:
         """Get the font from the first non-empty run in a cell."""
         for para in cell.paragraphs:
-            for run in visible_runs(para):
+            for run in text_runs(para):  # why: a linked picture's text is in link style
                 if run.text:
                     return run.font
         return None
@@ -1071,7 +1218,8 @@ class TableRenderer:
                 reset_font(pdf)
             return float(pdf.get_string_width(text))
         finally:
-            pdf.set_font(prev_family, prev_style, prev_size)
+            if prev_family:  # why: fpdf2 reads an empty name as "the current family", in a style it may lack
+                pdf.set_font(prev_family, prev_style, prev_size)
 
     @staticmethod
     def _pad_left_mm(cf: ldm.FossCellFormat) -> float:
@@ -1137,13 +1285,19 @@ class TableRenderer:
                 cf = cell.cell_format
                 if cf.orientation in _VERTICAL_ORIENTATIONS or not cf.wrap_text:
                     continue
-                words = cell_text(cell).split()
-                if not words:
+                styled = [p for p in cell.paragraphs if self._by_runs(cell, p)]
+                plain = cell if not styled else cell.model_copy(
+                    update={"children": [p for p in cell.paragraphs if not self._by_runs(cell, p)]}
+                )
+                words = cell_text(plain).split()
+                if not words and not styled:
                     continue
                 pad_left = (
                     cf.left_padding * PT_TO_MM if cf.left_padding else DEFAULT_CELL_PAD_LEFT_MM
                 )
-                longest = max(self._measure_text_width(pdf, wd, cell) for wd in words)
+                longest = max((self._measure_text_width(pdf, wd, cell) for wd in words), default=0.0)
+                for para in styled:
+                    longest = max(longest, self._writer._run_renderer.longest_word_mm(pdf, visible_runs(para)))
                 need[i] = max(need[i], longest + pad_left + self._pad_right_mm(cf, pad_left))
 
         deficit = sum(max(0.0, n - wd) for n, wd in zip(need, widths))

@@ -90,39 +90,39 @@ class SaveOptions(ABC):
                 fileformatutil.to_save_format(fileformatcore.from_ext(extension)))
 
         if saveFormat in (SaveFormat.Doc, SaveFormat.Dot):
-            raise NotSupportedException("FOSS")
+            raise NotSupportedException(f"FOSS: saving to the {saveFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
         if saveFormat in (SaveFormat.Docx, SaveFormat.Docm, SaveFormat.Dotx, SaveFormat.Dotm,
                           SaveFormat.FlatOpc, SaveFormat.FlatOpcMacroEnabled,
                           SaveFormat.FlatOpcTemplate, SaveFormat.FlatOpcTemplateMacroEnabled):
             from aspose.words_foss.model.saving.ooxmlsaveoptions import OoxmlSaveOptions
             return OoxmlSaveOptions(saveFormat)
         if saveFormat == SaveFormat.Rtf:
-            raise NotSupportedException("FOSS")
+            raise NotSupportedException(f"FOSS: saving to the {saveFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
         if saveFormat == SaveFormat.WordML:
             from aspose.words_foss.model.saving.wordml2003saveoptions import WordML2003SaveOptions
             return WordML2003SaveOptions()
         if saveFormat in (SaveFormat.Pdf, SaveFormat.Ps, SaveFormat.Pcl, SaveFormat.Xps,
                           SaveFormat.OpenXps, SaveFormat.XamlFixed, SaveFormat.Svg,
                           SaveFormat.HtmlFixed):
-            raise NotSupportedException("FOSS")
+            raise NotSupportedException(f"FOSS: saving to the {saveFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
         if saveFormat in (SaveFormat.Html, SaveFormat.Mhtml, SaveFormat.Epub,
                           SaveFormat.Azw3, SaveFormat.Mobi):
             from aspose.words_foss.model.saving.htmlsaveoptions import HtmlSaveOptions
             return HtmlSaveOptions(saveFormat)
         if saveFormat in (SaveFormat.Odt, SaveFormat.Ott):
-            raise NotSupportedException("FOSS")
+            raise NotSupportedException(f"FOSS: saving to the {saveFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
         if saveFormat == SaveFormat.Text:
             from aspose.words_foss.model.saving.txtsaveoptions import TxtSaveOptions
             return TxtSaveOptions()
         if saveFormat in (SaveFormat.XamlFlow, SaveFormat.XamlFlowPack):
-            raise NotSupportedException("FOSS")
+            raise NotSupportedException(f"FOSS: saving to the {saveFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
         if saveFormat == SaveFormat.Markdown:
             from aspose.words_foss.model.saving.markdownsaveoptions import MarkdownSaveOptions
             return MarkdownSaveOptions()
         if saveFormat in (SaveFormat.Emf, SaveFormat.Tiff, SaveFormat.Png, SaveFormat.Bmp,
                           SaveFormat.Jpeg, SaveFormat.Gif, SaveFormat.Eps, SaveFormat.WebP,
                           SaveFormat.Xlsx, SaveFormat.Docling):
-            raise NotSupportedException("FOSS")
+            raise NotSupportedException(f"FOSS: saving to the {saveFormat.name.upper()} file format is not supported in the Aspose.Words FOSS version.")
         raise ArgumentException("Invalid save format requested.")
 
     @property

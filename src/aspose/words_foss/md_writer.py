@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 from typing import NamedTuple, Optional
 
+from aspose.foundation.base import uriutil
 from aspose.words_foss import light_document_model as ldm
 from aspose.words_foss._visible_runs import cell_blocks, hyperlink_target, is_horizontal_rule_shape, visible_runs
 from aspose.words_foss.md_syntax import (
@@ -149,6 +150,17 @@ def _symbol_to_unicode(text: str) -> str:
 _BULLET_MARKER_CHARS = ("-", "*", "+")
 
 
+def _image_address(filepath: Path, output_path: Optional[Path]) -> str:
+    """Address of a written image file as Markdown needs it: a URI, relative to the document where possible."""
+    address = str(filepath)
+    if output_path is not None:
+        try:
+            address = os.path.relpath(filepath, output_path.parent)
+        except ValueError:  # why: Windows has no relative path to another drive
+            pass
+    return uriutil.href_to_uri(address)
+
+
 class _BlockTag(NamedTuple):
     """What ``_join_blocks`` needs to know about a block to separate it.
 
@@ -197,6 +209,7 @@ class LdmMarkdownWriter:
         self._doc: Optional[ldm.FossDocument] = None
         self._output_path: Optional[Path] = None
         self._image_counter: int = 0
+        self.image_files: dict[Path, bytes] = {}  # for the caller to write once the text is ready
         self._reference_links: list[tuple[str, str]] = []  # (label, url)
         self._in_footnotes = False
         self._trailing_list_indent = 0
@@ -214,6 +227,7 @@ class LdmMarkdownWriter:
         self._list_indents.clear()
         self._reference_links.clear()
         self._image_counter = 0
+        self.image_files.clear()
         self._doc = doc
         self._output_path = output_path
         blocks: list[tuple[_BlockTag, str]] = []  # (tag, markdown_text)
@@ -370,7 +384,7 @@ class LdmMarkdownWriter:
     def _image_source(self, shape: ldm.FossShape) -> tuple[str, str, bool]:
         """Alternative text and source (link, file or data URI) of an image, and whether it is a linked one.
 
-        Writes the image file if the options ask for one.
+        Adds the image to ``image_files`` if the options ask for a file.
         """
         img = shape.image_data
         assert img is not None
@@ -389,17 +403,14 @@ class LdmMarkdownWriter:
             filename = Path(img.source_full_name).name if img.source_full_name else ""
             filename = filename or f"image{self._image_counter}{ext}"
             folder = Path(self.options.images_folder)
-            folder.mkdir(parents=True, exist_ok=True)
             filepath = folder / filename
-            filepath.write_bytes(img.image_bytes)
+            self.image_files[filepath] = img.image_bytes
 
             # Use alias if set, otherwise compute relative path
             if self.options.images_folder_alias:
                 url = f"{self.options.images_folder_alias.rstrip('/')}/{filename}"
-            elif self._output_path is not None:
-                url = os.path.relpath(filepath, self._output_path.parent)
             else:
-                url = str(filepath)
+                url = _image_address(filepath, self._output_path)
             return alt, url, False
 
         # Default: inline base64 data URI

@@ -58,6 +58,7 @@ class FencedCodeBlock(CodeBlockBase):
             BlockType.OrderedListItem,
             # WORDSNET-27291 HorizontalRule can be inside FencedCode.
             BlockType.HorizontalRule,
+            BlockType.FootnoteDefinition,
         ):
             # All blocks are allowed inside a FencedCode. But they should be treated as a simple text.
             # The easiest way to achieve this, is to skip it now and process the block as a regular paragraph later.

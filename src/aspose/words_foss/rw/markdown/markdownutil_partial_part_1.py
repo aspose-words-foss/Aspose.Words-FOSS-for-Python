@@ -226,6 +226,7 @@ def resolve_whitespaces_and_line_breaks(block: Block, softLineBreakCharReplaceme
                         BlockType.InlineCode,
                         BlockType.Autolink,
                         BlockType.ImageDescription,
+                        BlockType.LinkText,
                         BlockType.FootnoteReference,
                         BlockType.LinkDestination) is not None:
                     is_skip = False

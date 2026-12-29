@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, overload
 
 from aspose.words_foss.model.document.saveformat import SaveFormat
 from aspose.words_foss.foss_saving import PdfSaveOptions
+import io
 from aspose.words_foss import _public_api as _api  # integrate_port public_api
 from aspose.foundation._lazy_import import lazy as _lazy_import
 if TYPE_CHECKING:
@@ -89,12 +90,34 @@ class Document_partial_part_5:
     def save(self, fileName: str, saveOptions: PdfSaveOptions, /) -> SaveOutputParameters: ...
     @overload
     def save(self, stream: typing.IO[bytes], saveOptions: PdfSaveOptions, /) -> SaveOutputParameters: ...
-    def save(self, fileName: str | typing.IO[bytes], saveFormat: SaveFormat | SaveOptions | PdfSaveOptions | str = ..., saveOptions: SaveOptions = ..., /) -> SaveOutputParameters:
+    @overload
+    def save(self, fileName: os.PathLike[str], saveFormat: SaveFormat | SaveOptions | PdfSaveOptions = ..., /) -> SaveOutputParameters: ...
+    @overload
+    def save(self, stream: typing.IO[bytes], fileName: os.PathLike[str], saveOptions: SaveOptions, /) -> SaveOutputParameters: ...
+    def save(self, fileName: str | os.PathLike[str] | typing.IO[bytes], saveFormat: SaveFormat | SaveOptions | PdfSaveOptions | str | os.PathLike[str] = ..., saveOptions: SaveOptions = ..., /) -> SaveOutputParameters:
         from aspose.words_foss_bridge.routing import save_via_bridge
+        if isinstance(fileName, os.PathLike):
+            fileName = os.fspath(fileName)
+        if isinstance(saveFormat, os.PathLike):
+            saveFormat = os.fspath(saveFormat)
         result = save_via_bridge(self, fileName, saveFormat)
         if result is not None:
             return result
-        return self._save_port(fileName, saveFormat, saveOptions)
+        if not isinstance(fileName, str) or not fileName:  # why: the port reports an empty name before it opens anything
+            return self._save_port(fileName, saveFormat, saveOptions)
+        if saveFormat is ...:
+            saveFormat = None
+        elif isinstance(saveFormat, SaveFormat):
+            saveFormat = SaveOptions.create_save_options(saveFormat)
+        stream = io.BytesIO()
+        result = self._save_port(stream, fileName, saveFormat)
+        directory = os.path.dirname(fileName)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
+        data = stream.getvalue()
+        with File.create(fileName) as file:
+            file.write(data, 0, len(data))
+        return result
 
     def _save_port(self, fileName: str | typing.IO[bytes], saveFormat: SaveFormat | SaveOptions | str = ..., saveOptions: SaveOptions = ..., /) -> SaveOutputParameters:
         from aspose.words_foss.model.document.saveinfo import SaveInfo

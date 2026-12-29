@@ -15,7 +15,7 @@ from fpdf import FPDF
 from fpdf.prefs import ViewerPreferences
 
 from aspose.words_foss import light_document_model as ldm
-from aspose.words_foss._visible_runs import NUMPAGES_FIELD_NAME, shows_text, visible_runs
+from aspose.words_foss._visible_runs import NUMPAGES_FIELD_NAME, shows_text
 from aspose.words_foss.pdf_writer.constants import (
     A4_HEIGHT_MM,
     A4_WIDTH_MM,
@@ -33,6 +33,7 @@ from aspose.words_foss.pdf_writer.page_bands import (
     install_page_header,
     section_layouts,
 )
+from aspose.words_foss.pdf_writer.linked_pictures import visible_runs, with_picture_text
 from aspose.words_foss.pdf_writer.paragraph_renderer import ParagraphRenderer, paragraph_gap_pt
 from aspose.words_foss.pdf_writer.run_renderer import RunRenderer
 from aspose.words_foss.pdf_writer.shape_renderer import (
@@ -52,9 +53,12 @@ from aspose.words_foss.pdf_writer.text import (
     extract_link_segments,
     has_column_break,
     is_pure_page_break,
+    has_east_asian,
     is_toc_style,
+    paragraph_align,
     plain_text,
     safe_text,
+    word_line_ends,
 )
 from aspose.words_foss.foss_saving import PdfSaveOptions, PdfZoomBehavior
 from aspose.words_foss.model.enums import FossSectionStart, FossTabAlignment
@@ -969,13 +973,13 @@ class LdmPdfWriter:
 
         pf = para.paragraph_format
         space = self._space_before_mm(para, prev) + pf.space_after * PT_TO_MM
-        runs = visible_runs(para)
+        runs = self._paragraph_renderer.measured_runs(para)
         fs = get_dominant_font_size(runs) or DEFAULT_FONT_SIZE_PT
         line_h = self._paragraph_renderer.line_height_mm(fs, pf, get_dominant_font_name(runs))
 
         wrap_h = 0.0  # anchored, treated as floating (no inline cost)
         inline_shape_h = 0.0
-        for item in para._children:
+        for item in with_picture_text(para)._children:
             if not isinstance(item, ldm.FossShape):
                 continue
             if item._is_positioned or item.wrap_type == FossWrapType.NONE:
@@ -1141,7 +1145,7 @@ class LdmPdfWriter:
         # Widow: exactly one line would spill over to the next page.
         if (
             j != idx or not pf.widow_control or self._active_col_state is not None
-            or any(isinstance(item, ldm.FossShape) for item in para._children)
+            or any(isinstance(item, ldm.FossShape) for item in with_picture_text(para)._children)
         ):
             return False
         lines, line_h = self._paragraph_lines(pdf, para)
@@ -1186,7 +1190,7 @@ class LdmPdfWriter:
 
         return sum(
             (item.height or 0.0) * PT_TO_MM
-            for item in para._children
+            for item in with_picture_text(para)._children
             if isinstance(item, ldm.FossShape)
             and item.has_image and item.is_inline is not False
             and not item._is_positioned and item.wrap_type != FossWrapType.NONE
@@ -1221,7 +1225,7 @@ class LdmPdfWriter:
         from aspose.words_foss.pdf_writer.text import get_dominant_font_name, get_dominant_font_size
 
         pf = para.paragraph_format
-        runs = visible_runs(para)
+        runs = self._paragraph_renderer.measured_runs(para)
         fs = get_dominant_font_size(runs) or DEFAULT_FONT_SIZE_PT
         line_h = self._paragraph_renderer.line_height_mm(fs, pf, get_dominant_font_name(runs))
         if not shows_text(runs):
@@ -1241,6 +1245,9 @@ class LdmPdfWriter:
         )
         default_tab = (self._default_tab_stop or WORD_DEFAULT_TAB_STOP_PT) * PT_TO_MM
         lines, x, aligned_tab = 1, first, False
+        # Aligned text breaks as ``RunRenderer._wrap_segments``; fpdf2 breaks a heading and left-aligned text.
+        aligned = not pf.is_heading and (paragraph_align(pf) != "L" or bool(pf.bidi))
+        line_start, after_space = first, False
         # A page / column break inside the text ends its line (in a header /
         # footer or a text box too: ``story_breaks``); one ending the
         # paragraph adds none.
@@ -1252,6 +1259,7 @@ class LdmPdfWriter:
             for word in re.findall(r"[\n\r\v\f]|\t|[^\s]+ *| +|\s", safe_text(text)):
                 if word in "\n\r\v\f":
                     lines, x, aligned_tab = lines + 1, indent, False
+                    line_start = indent
                 elif word == "\t":
                     stop = next(((p, a) for p, a in stops if p > x + _EPS_MM), None)
                     if stop is None:
@@ -1263,10 +1271,20 @@ class LdmPdfWriter:
                             FossTabAlignment.CENTER, FossTabAlignment.RIGHT, FossTabAlignment.DECIMAL,
                         )
                 elif not aligned_tab:
-                    w = m.get_string_width(word.rstrip())
-                    if x + w > right and x > indent + _EPS_MM:
+                    text = word.rstrip()
+                    w = m.get_string_width(text)
+                    if x + w > right and (w > right - indent or aligned and has_east_asian(text)):
+                        ends = word_line_ends(
+                            text, [m.get_string_width(ch) for ch in text], right - x, right - indent,
+                            x > line_start + _EPS_MM and (aligned or after_space), aligned,
+                        )
+                        if ends:
+                            lines, x, line_start = lines + len(ends), indent, indent
+                            word = word[ends[-1]:]
+                    elif x + w > right and x > indent + _EPS_MM:
                         lines, x = lines + 1, indent
                     x += m.get_string_width(word)
+                after_space = word[-1:].isspace()
         return lines, line_h
 
     # ------------------------------------------------------------------

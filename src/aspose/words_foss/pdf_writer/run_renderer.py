@@ -36,8 +36,11 @@ from aspose.words_foss.pdf_writer.text import (
     FLOW_BREAKS,
     FLOW_BREAKS_RE,
     caps_parts,
+    has_east_asian,
     run_link_segments,
     safe_text,
+    word_line_ends,
+    write_text,
 )
 from aspose.words_foss._visible_runs import PAGE_FIELD_NAME
 from aspose.words_foss.pdf_writer.paragraph_renderer import _to_alpha, _to_roman
@@ -162,10 +165,7 @@ class RunRenderer:
         otherwise page breaks are dropped."""
         fs = DEFAULT_FONT_SIZE_PT
         # Arabic letters take their contextual forms in logical order, across runs (complex_text).
-        texts = [r.text or "" for r in runs]
-        shaped = complex_text.shape_runs(texts)
-        if shaped != texts:
-            runs = [r if s == t else r.model_copy(update={"text": s}) for r, s, t in zip(runs, shaped, texts)]
+        runs = self._shaped(runs)
         # Right-to-left paragraphs and text: own line breaking in logical order, each line drawn in
         # visual order (the aligned path; fpdf2's ``write`` draws as it breaks).
         rtl = bool(pf is not None and pf.bidi)
@@ -189,8 +189,8 @@ class RunRenderer:
         # honours the stop position, its leader and the paragraph indent.
         has_tab = any("\t" in (r.text or "") for r in runs)
         has_stops = bool(tab_stops and tab_stops.tab_stops)
-        # For non-left alignment, use multi_cell which supports align
-        if align != "L" or (has_tab and is_toc and not has_stops):
+        # The aligned path also breaks lines too narrow for a character.
+        if align != "L" or (has_tab and is_toc and not has_stops) or self.too_narrow(pdf, runs):
             self.render_formatted_runs_aligned(
                 pdf, runs, align=align, line_h_override=line_h_override, is_toc=is_toc, pf=pf,
                 flow_breaks=flow_breaks,
@@ -286,6 +286,96 @@ class RunRenderer:
         clear_run_effects(pdf)
         if newline:
             pdf.ln()
+
+    def too_narrow(self, pdf: FPDF, runs: list[ldm.FossRun]) -> bool:
+        """Whether some character of *runs* is wider than the lines between the margins (fpdf2 raises)."""
+        room = pdf.w - pdf.l_margin - pdf.r_margin
+        size = max((r.font.size for r in runs), default=0.0) or DEFAULT_FONT_SIZE_PT
+        if room >= 2 * size * PT_TO_MM:  # why: no character is wider than two ems
+            return False
+        m = self._writer._measurer()
+        for run, text, _, _, _, scale in self._segments(pdf, runs, measure=m):
+            apply_run_effects(m, run.font, default_size=DEFAULT_FONT_SIZE_PT, scale=scale)
+            if any(m.get_string_width(ch) > room for ch in set(text)):
+                return True
+        return False
+
+    @staticmethod
+    def _shaped(runs: list[ldm.FossRun]) -> list[ldm.FossRun]:
+        """*runs* with Arabic letters in their contextual forms."""
+        texts = [r.text or "" for r in runs]
+        shaped = complex_text.shape_runs(texts)
+        if shaped == texts:
+            return runs
+        return [r if s == t else r.model_copy(update={"text": s}) for r, s, t in zip(runs, shaped, texts)]
+
+    # ------------------------------------------------------------------
+    # Table cells whose runs are drawn each in its own format
+    # ------------------------------------------------------------------
+
+    def cell_segments(self, pdf: FPDF, runs: list[ldm.FossRun]) -> list[tuple]:
+        """The segments of a cell's *runs* on one line (rotated and unwrapped cells)."""
+        return self._segments(pdf, self._shaped(runs), measure=self._writer._measurer())
+
+    def cell_lines(self, pdf: FPDF, runs: list[ldm.FossRun], width: float, rtl: bool) -> list[list[tuple]]:
+        """The lines a cell paragraph's *runs* take in *width* mm, as ``draw_cell_lines`` draws them."""
+        m, fs = self._writer._measurer(), DEFAULT_FONT_SIZE_PT
+        segments = self.cell_segments(pdf, runs)
+        if complex_text.needs_bidi("".join(s[1] for s in segments), rtl):
+            segments = self._split_levels(m, segments, fs, rtl)
+        lines = self._wrap_segments(m, segments, fs, width, width, strict_width=True)
+        return [self._cut_end_blanks(line, width) for line in lines]
+
+    def longest_word_mm(self, pdf: FPDF, runs: list[ldm.FossRun]) -> float:
+        """Width (mm) of the longest word of a cell paragraph's *runs*."""
+        words = self._wrap_segments(self._writer._measurer(), self.cell_segments(pdf, runs), DEFAULT_FONT_SIZE_PT, 0, 0, split_words=False)
+        return max(sum(s[2] for s in word if s[1].strip()) for word in words)
+
+    def cell_line_heights(self, lines: list[list[tuple]], line_h: float, pf: ldm.FossParagraphFormat) -> list[float]:
+        """Height (mm) of each of the *lines*: its tallest text (``_line_box``), a blank line *line_h*."""
+        return [
+            max((self._line_box(s[0].font, s[3], pf, line_h)[0] for s in line if s[1].strip()), default=line_h)
+            for line in lines
+        ]
+
+    def draw_cell_lines(
+        self, pdf: FPDF, lines: list[list[tuple]], align: str, line_h: float, pf: ldm.FossParagraphFormat
+    ) -> None:
+        """Draw the *lines* of ``cell_lines`` from the cursor down, between the current margins."""
+        bidi = any(isinstance(s, _Seg) for line in lines for s in line)
+        if not bidi and align != "J":  # why: one text string per run and line, not per word
+            lines = [
+                self._visual_line(line if align == "L" else self._without_end_blanks(line), 0) for line in lines
+            ]
+        with shared_baseline(pdf), bidi_lines(pdf, None):
+            self._draw_lines(pdf, lines, align, line_h, pf, bidi=bidi, rtl=bool(pf.bidi))
+
+    @staticmethod
+    def _cut_end_blanks(line: list[tuple], width: float) -> list[tuple]:
+        """*line* without the blanks at its end that reach out of *width* mm (underlined ones would show)."""
+        over = sum(s[2] for s in line) - width
+        while over > FIT_EPS_MM and line and not line[-1][1].strip():
+            run, text, w, *rest = line[-1]
+            line = line[:-1]
+            keep = int((w - over) / w * len(text)) if w > over else 0
+            if keep:
+                return [*line, (run, text[:keep], w * keep / len(text), *rest)]
+            over -= w
+        return line
+
+    @staticmethod
+    def _without_end_blanks(line: list[tuple]) -> list[tuple]:
+        """*line* without the blanks at its end."""
+        end = len(line)
+        while end and not line[end - 1][1].strip():
+            end -= 1
+        return line[:end]
+
+    def draw_cell_segments(self, pdf: FPDF, segments: list[tuple], line_h: float, x: float) -> None:
+        """Draw *segments* (``cell_segments``) on one line from *x*."""
+        with shared_baseline(pdf), bidi_lines(pdf, None):
+            self._render_segment_row(pdf, segments, line_h, DEFAULT_FONT_SIZE_PT, at_x=x)
+        clear_run_effects(pdf)
 
     def _line_box(
         self, font: ldm.FossFont, size: float, pf: Optional[ldm.FossParagraphFormat],
@@ -451,9 +541,51 @@ class RunRenderer:
             if char_w > 0:
                 count = int(gap / char_w)
                 if count > 0:
-                    pdf.write(h=line_h, text=ch * count)
+                    write_text(pdf, line_h, ch * count)
 
         pdf.set_x(target_x)
+
+    def _segments(
+        self, pdf: FPDF, runs: list[ldm.FossRun], *, is_toc: bool = False, flow_breaks: bool = False,
+        measure: Optional[FPDF] = None,
+    ) -> list[Tuple[ldm.FossRun, str, float, float, Optional[str], float]]:
+        """The *runs* as segments of the aligned path, measured on *measure* (default: *pdf*)."""
+        fs = DEFAULT_FONT_SIZE_PT
+        m = pdf if measure is None else measure
+        # Pre-compute chunk widths using each run's own font settings.
+        # (run, text, width, size, link, small-caps scale)
+        segments: list[Tuple[ldm.FossRun, str, float, float, Optional[str], float]] = []
+        for run in runs:
+            font = run.font
+            size = font.size if font.size > 0 else fs
+            # Odd parts: the page / column breaks (dropped without *flow_breaks*),
+            # zero-width segments that end their line (``_wrap_segments``).
+            raw = run.text or ""
+            for k, text in enumerate(FLOW_BREAKS_RE.split(raw) if flow_breaks else [raw.replace("\f", "")]):
+                if k % 2:
+                    segments.append((run, text, 0.0, size, None, 1.0))
+                    continue
+                text = self._resolve_run_text(pdf, text, run)
+                if not text:
+                    continue
+                if not is_toc and "\t" in text:
+                    text = text.replace("\t", " ")
+                # Split runs on ``\t`` so each tab becomes its own segment
+                pieces = text.split("\t")
+                for idx, piece in enumerate(pieces):
+                    if idx > 0:
+                        segments.append((run, "\t", 0.0, size, None, 1.0))
+                    if not piece:
+                        continue
+                    for chunk, link in run_link_segments(run, piece):
+                        for part, scale in caps_parts(chunk, font):
+                            if not part:
+                                continue
+                            safe_part = safe_text(part)
+                            apply_run_effects(m, font, default_size=fs, scale=scale)
+                            part_w = m.get_string_width(safe_part)
+                            segments.append((run, safe_part, part_w, size, link, scale))
+        return segments
 
     def render_formatted_runs_aligned(
         self,
@@ -485,40 +617,7 @@ class RunRenderer:
         w = self._writer
         usable_w = w._page_width - w._page_margin_left - w._page_margin_right
 
-        # Pre-compute chunk widths using each run's own font settings.
-        # (run, text, width, size, link, small-caps scale)
-        segments: list[Tuple[ldm.FossRun, str, float, float, Optional[str], float]] = []
-        for run in runs:
-            font = run.font
-            size = font.size if font.size > 0 else fs
-            # Odd parts: the page / column breaks (dropped without *flow_breaks*),
-            # zero-width segments that end their line (``_wrap_segments``).
-            raw = run.text or ""
-            for k, text in enumerate(FLOW_BREAKS_RE.split(raw) if flow_breaks else [raw.replace("\f", "")]):
-                if k % 2:
-                    segments.append((run, text, 0.0, size, None, 1.0))
-                    continue
-                text = self._resolve_run_text(pdf, text, run)
-                if not text:
-                    continue
-                if not is_toc and "\t" in text:
-                    text = text.replace("\t", " ")
-                # Split runs on ``\t`` so each tab becomes its own segment
-                pieces = text.split("\t")
-                for idx, piece in enumerate(pieces):
-                    if idx > 0:
-                        segments.append((run, "\t", 0.0, size, None, 1.0))
-                    if not piece:
-                        continue
-                    for chunk, link in run_link_segments(run, piece):
-                        for part, scale in caps_parts(chunk, font):
-                            if not part:
-                                continue
-                            safe_part = safe_text(part)
-                            apply_run_effects(pdf, font, default_size=fs, scale=scale)
-                            part_w = pdf.get_string_width(safe_part)
-                            segments.append((run, safe_part, part_w, size, link, scale))
-
+        segments = self._segments(pdf, runs, is_toc=is_toc, flow_breaks=flow_breaks)
         if not segments:
             return
 
@@ -572,6 +671,25 @@ class RunRenderer:
         first_x = pdf.get_x()
         first_right = right if first_right is None else first_right
         lines = self._wrap_segments(pdf, visible, fs, first_right - first_x, right - pdf.l_margin)
+        self._draw_lines(pdf, lines, align, line_h, box_pf, bidi=bidi, rtl=rtl, first_right=first_right)
+
+    def _draw_lines(
+        self,
+        pdf: FPDF,
+        lines: list[list[Tuple[ldm.FossRun, str, float, float, Optional[str], float]]],
+        align: str,
+        line_h: float,
+        pf: Optional[ldm.FossParagraphFormat],
+        *,
+        bidi: bool,
+        rtl: bool,
+        first_right: Optional[float] = None,
+    ) -> None:
+        """Draw the wrapped *lines* placed by *align*, the first one from the cursor (to *first_right*)."""
+        fs = DEFAULT_FONT_SIZE_PT
+        right = pdf.w - pdf.r_margin
+        first_x = pdf.get_x()
+        first_right = right if first_right is None else first_right
         for k, line in enumerate(lines):
             # A line ended by a page / column break: its line is drawn (and
             # justified, as one ended by a manual line break), then the flow breaks.
@@ -602,9 +720,9 @@ class RunRenderer:
                 line = self._visual_line(line, 1 if rtl else 0, merge=not justified)
             # Clamp to the left edge when the text is wider than the line
             x_start = max(x0, x_start)
-            self._render_segment_row(pdf, line, line_h, fs, at_x=x_start, pf=box_pf)
+            self._render_segment_row(pdf, line, line_h, fs, at_x=x_start, pf=pf)
             if brk is not None:
-                w.manual_break(pdf, brk)
+                self._writer.manual_break(pdf, brk)
         pdf.set_text_color(0, 0, 0)
         clear_run_effects(pdf)
 
@@ -615,14 +733,18 @@ class RunRenderer:
         fs: float,
         first_w: float,
         rest_w: float,
+        split_words: bool = True,
+        strict_width: bool = False,
     ) -> list[list[Tuple[ldm.FossRun, str, float, float, Optional[str], float]]]:
         """Break *segments* into lines at spaces (``\\n``: manual line break; a
         page / column break segment ends its line as the line's last segment).
 
         Returns the segments of each line.  A word may span several segments
         ("grow" + "s"); it moves to the next line as a whole.  Spaces at a soft
-        line end are dropped (Word lets them hang in the margin); a word wider
-        than a whole line stays on its own.
+        line end are dropped (Word lets them hang in the margin); with *split_words*
+        East Asian text also breaks between characters, and a word wider than a
+        whole line is split (``word_line_ends``).  A shorter word after blanks at the
+        line start stays with them, or is split too (*strict_width*).
         """
         # Flatten to atoms: a word part, a run of spaces, or a line break.
         atoms: list[tuple[str, Tuple[ldm.FossRun, str, float, float, Optional[str], float]]] = []
@@ -667,15 +789,49 @@ class RunRenderer:
                 j += 1
             word = [a for _, a in atoms[i:j]]
             word_w = sum(a[2] for a in word)
-            if any(a[1].strip() for a in cur) and cur_w + word_w > avail + FIT_EPS_MM:
-                while cur and not cur[-1][1].strip():
-                    cur.pop()
-                lines.append(cur)
-                cur, cur_w, avail, soft_wrapped = [], 0.0, rest_w, True
+            if cur_w + word_w > avail + FIT_EPS_MM:
+                full: list[list[tuple]] = []
+                fits_line = split_words and word_w <= rest_w + FIT_EPS_MM
+                movable = fits_line and not cur or any(a[1].strip() for a in cur)
+                if split_words and (not fits_line or strict_width or any(has_east_asian(a[1]) for a in word)):
+                    *full, word = RunRenderer._split_word(pdf, word, fs, avail - cur_w, rest_w, movable)
+                    word_w = sum(a[2] for a in word)
+                elif movable:
+                    full = [[]]
+                for part in full:
+                    while not part and cur and not cur[-1][1].strip():
+                        cur.pop()
+                    lines.append(cur + part)
+                    cur, cur_w, avail, soft_wrapped = [], 0.0, rest_w, True
             cur.extend(word)
             cur_w += word_w
             i = j
         lines.append(cur)
+        return lines
+
+    @staticmethod
+    def _split_word(
+        pdf: FPDF, word: list[tuple], fs: float, room: float, rest_w: float, movable: bool
+    ) -> list[list[tuple]]:
+        """The atoms of *word* split into lines of *room*, then *rest_w* mm (``word_line_ends``)."""
+        widths: list[float] = []
+        for run, text, _, _, _, scale in word:
+            apply_run_effects(pdf, run.font, default_size=fs, scale=scale)
+            widths += map(pdf.get_string_width, text)
+        ends = word_line_ends("".join(a[1] for a in word), widths, room, rest_w, movable)
+        lines: list[list[tuple]] = [[]]
+        pos = 0
+        for atom in word:
+            run, text, _, size, link, scale = atom
+            apply_run_effects(pdf, run.font, default_size=fs, scale=scale)
+            cuts = [e - pos for e in ends if pos <= e < pos + len(text)]
+            for k, (start, stop) in enumerate(zip([0, *cuts], [*cuts, len(text)])):
+                if k:
+                    lines.append([])
+                if stop > start:
+                    part = text[start:stop]
+                    lines[-1].append(_derive(atom, (run, part, pdf.get_string_width(part), size, link, scale)))
+            pos += len(text)
         return lines
 
     @staticmethod
@@ -861,11 +1017,15 @@ class RunRenderer:
                     break
                 fit_count = i + 1
 
-            if fit_count == 0:
-                fit_count = 1
-
-            first = " ".join(words[:fit_count])
-            rest = " ".join(words[fit_count:])
+            if fit_count:
+                first = " ".join(words[:fit_count])
+                rest = " ".join(words[fit_count:])
+            else:  # a word wider than the line is split by character
+                ends = word_line_ends(
+                    words[0], [pdf.get_string_width(ch) for ch in words[0]], avail, avail, False, east_asian=False
+                )
+                cut = ends[0] if ends else len(words[0])
+                first, rest = text[:cut], text[cut:]
 
             first_w = pdf.get_string_width(first)
             self._fill_text_rect(pdf, x, pdf.get_y(), first_w, line_h, font)
