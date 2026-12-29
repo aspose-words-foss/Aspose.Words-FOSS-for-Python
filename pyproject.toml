@@ -1,8 +1,8 @@
 [project]
 name = "aspose-words-foss"
-version = "26.12.0"
-description = "Free open-source alternative to Aspose.Words — convert DOCX, DOC, RTF to Markdown, text, and PDF"
-readme = "README.md"
+version = "26.12.0.post1"
+description = "Free open-source alternative to Aspose.Words — convert DOCX, DOC, Markdown to PDF, DOCX, Markdown, and text"
+readme = "PyPI_README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
 authors = [
@@ -26,7 +26,7 @@ dependencies = [
     "skia-python>=138.0",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",

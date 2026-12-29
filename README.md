@@ -9,9 +9,11 @@ Word documents. It loads DOCX (and its macro/template variants), Flat OPC, DOC a
 Markdown, and plain-text files into the Aspose.Words document object model, and saves them as DOCX,
 Flat OPC, PDF, Markdown, or plain text — all without Microsoft Word or any COM/Office automation.
 
-The core of the library is a Python port of Aspose.Words FOSS for .NET, so the document model and
-the API are the ones of the commercial Aspose.Words for Python via .NET (`Document`, `SaveFormat`,
-`aw.saving.*`, `aw.loading.*`, `NodeType`, …) under the module name `aspose.words_foss`.
+The core of the library is a Python port of Aspose.Words FOSS for .NET, so its document model
+and API follow the full commercial product,
+[Aspose.Words for Python via .NET](https://products.aspose.com/words/python-net/) (`Document`, `SaveFormat`,
+`aw.saving.*`, `aw.loading.*`, `NodeType`, …) under the module name `aspose.words_foss`. Only
+[part of that API](#api-reference) is available.
 
 > [!IMPORTANT]
 > **Improved DOCX support in this release**
@@ -43,7 +45,7 @@ flowchart TD
     direction TB
     i1["DOCX, DOCM, DOTX, DOTM"]
     i2["Flat OPC (Word XML package)"]
-    i3["DOC / DOT (Word 97-2003),<br/>including .rtf files saved in that format"]
+    i3["DOC, DOT (Word 97-2003)"]
     i4["Markdown"]
     i5["Plain text"]
   end
@@ -105,9 +107,11 @@ and `libGL.so.1`. Desktop distributions usually have them; minimal and container
 example `python:*-slim`) do not:
 
 ```bash
-sudo apt-get install -y libegl1 libgl1          # Debian / Ubuntu
-sudo dnf install -y libglvnd-egl libglvnd-glx   # Fedora / RHEL
+sudo apt-get update && sudo apt-get install -y libegl1 libgl1   # Debian / Ubuntu
+sudo dnf install -y libglvnd-egl libglvnd-glx                   # Fedora / RHEL
 ```
+
+In a container that runs as root, omit `sudo`.
 
 No GPU or display is needed — the libraries only have to be loadable. Without them,
 `import aspose.words_foss` raises an `ImportError` that names the packages to install. Windows and
@@ -165,22 +169,6 @@ doc.save("report.pdf", aw.SaveFormat.PDF)
 
 The target format can also be inferred from the file extension: `doc.save("report.pdf")`.
 
-More runnable scripts are collected in [`ApiExamples/`](ApiExamples/) (see also
-[Additional Examples](#additional-examples) below):
-
-| Script | What it shows |
-|---|---|
-| `convert_document.py` | every input format to Markdown, PDF and text |
-| `convert_to_word_formats.py` | DOC, RTF, TXT, Markdown to DOCX; DOCX to DOCM, DOTX, DOTM, Flat OPC; saving to a stream; `LoadOptions.load_format` |
-| `loading_document.py` | opening from a path, a stream or `BytesIO`, with `LoadOptions` |
-| `loading_markdown.py` | `MarkdownLoadOptions`, Markdown from bytes and streams, round trips, embedded base64 images, clickable links in DOCX and PDF |
-| `working_with_document.py` | document properties, page setup, walking and removing nodes, `update_fields`, `to_string` |
-| `working_with_images.py` | documents with images to every output format |
-| `working_with_markdown_save_options.py` | `MarkdownSaveOptions`: encoding, paragraph break, underline, tables as HTML, table alignment, list and link modes, empty paragraphs, images folder or base64 |
-| `working_with_ooxml_save_options.py` | `OoxmlSaveOptions`: pretty format, compression, compliance, ZIP64, DOCM, last-saved time |
-| `working_with_pdf_save_options.py` | `PdfSaveOptions`: compliance, document title, outline levels |
-| `working_with_txt_save_options.py` | plain text from every input, `get_text()` |
-
 ## Additional Examples
 
 ### Save With Markdown and PDF Options
@@ -195,24 +183,9 @@ md_opts.export_underline_formatting = True
 doc.save("report.md", md_opts)
 
 pdf_opts = aw.saving.PdfSaveOptions()
+pdf_opts.outline_options.headings_outline_levels = 3  # bookmarks from Heading 1-3
 doc.save("report.pdf", pdf_opts)
 ```
-
-<details>
-<summary>View Additional Examples</summary>
-
-| File | What it shows |
-|------|---------------|
-| `convert_document.py` | Every input format (DOCX, DOC, binary `.rtf`, TXT, MD) to every output format (Markdown, PDF, TXT) |
-| `convert_to_word_formats.py` | DOC, RTF, TXT, Markdown to DOCX; DOCX to DOCM, DOTX, DOTM, Flat OPC; saving to a stream |
-| `loading_document.py` | Loading documents from a file path and from a binary stream, with `LoadOptions` |
-| `loading_markdown.py` | Reading Markdown from in-memory content, round trips, embedded images and hyperlinks |
-| `working_with_document.py` | Document properties, page setup, walking and removing nodes, `update_fields` |
-| `working_with_markdown_save_options.py` | `MarkdownSaveOptions` — `export_underline_formatting`, `encoding`, `paragraph_break`, `export_as_html`, `table_content_alignment`, `list_export_mode`, `link_export_mode`, `empty_paragraph_export_mode`, `images_folder`, `export_images_as_base64` |
-| `working_with_ooxml_save_options.py` | `OoxmlSaveOptions` for DOCX export — `pretty_format`, `compression_level`, `compliance`, `zip_64_mode`, `update_last_saved_time_property` |
-| `working_with_pdf_save_options.py` | `PdfSaveOptions` — `compliance`, `display_doc_title`, `outline_options.headings_outline_levels` |
-| `working_with_txt_save_options.py` | Plain-text export and `get_text()` |
-| `working_with_images.py` | Image-containing documents to all output formats |
 
 ### Extract Plain Text
 
@@ -309,18 +282,6 @@ doc = aw.Document("report.docx")
 doc.save("report.xml", aw.SaveFormat.FLAT_OPC)
 ```
 
-### Convert Image-Containing Documents to Every Output Format
-
-```python
-import aspose.words_foss as aw
-
-for filename in ("simple_inline.docx", "image_in_table.docx", "image_in_header.docx"):
-    doc = aw.Document(filename)
-    doc.save(f"{filename}.md", aw.SaveFormat.MARKDOWN)
-    doc.save(f"{filename}.pdf", aw.SaveFormat.PDF)
-    doc.save(f"{filename}.txt", aw.SaveFormat.TEXT)
-```
-
 ### Load Markdown From In-Memory Content
 
 ```python
@@ -343,9 +304,10 @@ doc.save("notes.docx", aw.SaveFormat.DOCX)
 An image in Markdown is embedded when its address is a relative path inside the folder of the
 document (or inside `LoadOptions.base_uri`, which a document loaded from a stream needs). Saved
 back to Markdown, it keeps that relative address, unless `images_folder` or
-`export_images_as_base64` is set. Web
-addresses, absolute paths and paths leading out of that folder are never requested or read while
-the Markdown is loaded: the image stays a link in DOCX and Markdown and is shown as text in PDF,
+`export_images_as_base64` is set.
+
+By default, web addresses, absolute paths and paths leading out of that folder are never requested
+or read: the image stays a link in DOCX and Markdown and is shown as text in PDF,
 clickable for `http` and `https`. To load such images, or to choose which ones to load, set your own
 `resource_loading_callback`; it replaces this default for every image:
 
@@ -367,14 +329,31 @@ doc = aw.Document("report.md", load_opts)
 
 Returning `ResourceLoadingAction.DEFAULT` lets the library request the address itself.
 
-</details>
+### Example Scripts
+
+The scripts in [`ApiExamples/`](ApiExamples/) use the sample files of this repository: clone it and
+run them as described in [Development and Testing](#development-and-testing).
+
+| Script | What it shows |
+|---|---|
+| [convert_document.py](ApiExamples/convert_document.py) | Every input format to Markdown, PDF and text |
+| [convert_to_word_formats.py](ApiExamples/convert_to_word_formats.py) | DOC, text and Markdown to DOCX; DOCX to DOCM, DOTX, DOTM and Flat OPC |
+| [loading_document.py](ApiExamples/loading_document.py) | Opening a document from a path or a stream, with `LoadOptions` |
+| [loading_markdown.py](ApiExamples/loading_markdown.py) | `MarkdownLoadOptions`, round trips, embedded images, clickable links |
+| [working_with_document.py](ApiExamples/working_with_document.py) | Document properties, page setup, walking and removing nodes, updating fields |
+| [working_with_images.py](ApiExamples/working_with_images.py) | Documents with images to every output format |
+| [working_with_markdown_save_options.py](ApiExamples/working_with_markdown_save_options.py) | Encoding, tables as HTML, list and link modes, images folder or base64 |
+| [working_with_ooxml_save_options.py](ApiExamples/working_with_ooxml_save_options.py) | Pretty-printed XML, compression, compliance, ZIP64 |
+| [working_with_pdf_save_options.py](ApiExamples/working_with_pdf_save_options.py) | PDF version, document title, outline levels |
+| [working_with_txt_save_options.py](ApiExamples/working_with_txt_save_options.py) | Plain text from every input format |
 
 ## API Reference
 
 `Document` is the primary entry point: construct it from a file path or a binary stream
 (optionally with `aw.loading.LoadOptions`), then call `save()` with a file name or stream and a
-`SaveFormat` constant or a save-options instance. The API follows Aspose.Words for Python via .NET;
-the names it exposes are listed below.
+`SaveFormat` constant or a save-options instance. The library covers part of the
+[API of the full product](https://reference.aspose.com/words/python-net/); the names it provides are
+listed below.
 
 <details>
 <summary>View the Supported Public API Surface</summary>
@@ -410,13 +389,17 @@ Members use the Python naming of Aspose.Words for Python via .NET (`get_text()`,
 
 ## Documentation & Resources
 
-- **[Getting started guide](https://docs.aspose.org/words/python/)** — installation, walkthroughs, and feature guides for this library.
-- **[How-to guides & FAQ](https://kb.aspose.org/words/python/)** — task-focused answers for common Word-processing questions.
-- **[API reference](https://reference.aspose.org/words/python/)** — the browsable reference for this library.
-- The `ApiExamples/` scripts are written against the API this library shares with the commercial
-  [`aspose-words`](https://github.com/aspose-words/Aspose.Words-for-Python-via-.NET) package — the
-  same sources run there too, by replacing `aspose.words_foss` with `aspose.words` in the imports.
-- Found a bug or have a feature request? [Open an issue](https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Python/issues) on GitHub.
+This library:
+
+- [Example scripts](ApiExamples/)
+- [Report a bug or request a feature](https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Python/issues)
+
+Aspose.Words for Python via .NET, the commercial edition with the full feature set:
+
+- [Product page](https://products.aspose.com/words/python-net/)
+- [Documentation](https://docs.aspose.com/words/python-net/)
+- [API reference of the full product](https://reference.aspose.com/words/python-net/) — this library covers part of it
+- [Package on PyPI](https://pypi.org/project/aspose-words/)
 
 ## Scope and Limitations
 
@@ -425,7 +408,8 @@ Members use the Python naming of Aspose.Words for Python via .NET (`get_text()`,
   compatibility and raises `NotSupportedException`.
 - Load formats: DOCX, DOCM, DOTX, DOTM, Flat OPC, DOC, DOT, Markdown, and plain text. HTML, MHTML,
   ODT, EPUB, and PDF input are not supported.
-- RTF: files stored in the Word 97-2003 binary format are supported. Text-based RTF is not supported.
+- Text-based RTF is not supported; only `.rtf` files stored in the Word 97-2003 binary format can be
+  loaded.
 - Some `PdfSaveOptions` settings are accepted for API compatibility but are not yet
   applied during PDF generation: `text_compression`, `page_mode`, `color_mode`,
   `preserve_form_fields`, `embed_full_fonts`, `use_core_fonts`, `font_embedding_mode`,
@@ -443,8 +427,8 @@ Members use the Python naming of Aspose.Words for Python via .NET (`get_text()`,
 
 For DOC/RTF/HTML writing, the additional load and save formats, and page-layout features beyond
 this edition's scope, see
-[Aspose.Words for Python via .NET](https://products.aspose.com/words/python-net/), which offers the
-full commercial feature set with the same API.
+[Aspose.Words for Python via .NET](https://products.aspose.com/words/python-net/), the commercial
+edition with the full feature set.
 
 ## Development and Testing
 
